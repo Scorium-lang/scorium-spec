@@ -1,0 +1,17 @@
+{
+  "name": "an interpolated name may contain a dash",
+  "source": "@a-b = 1\nx = v$a-b\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "string",
+          "value": "v1"
+        }
+      }
+    ]
+  }
+}

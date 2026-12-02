@@ -1,0 +1,25 @@
+{
+  "name": "an all-Int for loop ends when the next value would overflow",
+  "source": "for i = 9223372036854775806, 9223372036854775807 do\n    x = i\nend\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "9223372036854775806"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "9223372036854775807"
+        }
+      }
+    ]
+  }
+}

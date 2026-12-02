@@ -1,0 +1,16 @@
+{
+  "name": "return never takes its value from the next line",
+  "source": "fn f() {\n    return\n    y = 1\n}\nx = f()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "nil"
+        }
+      }
+    ]
+  }
+}

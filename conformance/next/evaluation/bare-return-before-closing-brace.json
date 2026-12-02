@@ -1,0 +1,16 @@
+{
+  "name": "return directly before a closing brace returns nil",
+  "source": "fn f() { return }\nx = f()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "nil"
+        }
+      }
+    ]
+  }
+}

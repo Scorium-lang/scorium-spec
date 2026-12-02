@@ -1,0 +1,16 @@
+{
+  "name": "return with nothing after it on the line returns nil",
+  "source": "fn f() {\n    return\n}\nx = f()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "nil"
+        }
+      }
+    ]
+  }
+}

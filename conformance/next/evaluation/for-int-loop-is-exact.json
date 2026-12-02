@@ -1,0 +1,17 @@
+{
+  "name": "an all-Int for loop steps in exact integers above 2^53",
+  "source": "for i = 9007199254740993, 9007199254740993 do\n    x = i\nend\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "9007199254740993"
+        }
+      }
+    ]
+  }
+}

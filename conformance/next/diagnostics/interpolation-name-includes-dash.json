@@ -1,0 +1,7 @@
+{
+  "name": "the dash is part of the interpolated name, so $a-b needs @a-b",
+  "source": "@a = 1\nx = $a-b\n",
+  "expect_error": {
+    "code": "scorium::eval::undefined_interpolation"
+  }
+}

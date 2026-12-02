@@ -1,0 +1,16 @@
+{
+  "name": "return before end exits the function with nil",
+  "source": "fn f() {\n    if true then\n        return\n    end\n    return 2\n}\nx = f()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "nil"
+        }
+      }
+    ]
+  }
+}

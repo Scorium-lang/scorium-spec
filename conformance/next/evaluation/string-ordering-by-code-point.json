@@ -1,0 +1,25 @@
+{
+  "name": "strings order by Unicode code point, not UTF-16 units",
+  "source": "x = \"😀\" > \"ﬀ\"\ny = \"a\" < \"b\"\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "y",
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}
