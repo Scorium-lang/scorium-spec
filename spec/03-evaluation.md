@@ -166,8 +166,9 @@ outer re-entry limit appropriate to their capability model.
 
 ## `include`
 
-- Resolves relative to `base_dir` (typically the including file's
-  directory).
+- Resolves relative to the including file's directory. Containment is
+  checked against the allowed root, which stays the same for the whole
+  evaluation (§6).
 - Cycle detection: an include chain that would revisit a file already in
   the current inclusion stack MUST raise `scorium::eval::include_cycle`
   with the chain listed.

@@ -162,19 +162,39 @@ Default policy (`IncludePolicy` in `scorium-rs`):
 **Containment is normative, and MUST be enforced on the canonical
 (resolved) path, never the textual path.** This is not an implementation
 detail left to each host -- it is a security property every conforming
-implementation MUST provide identically:
+implementation MUST provide identically.
 
-1. Reject a textual `..` component or an absolute path outright (cheap,
-   pre-filesystem check) unless the host has opted into
-   `allow_parent_traversal`.
-2. Independently -- because a purely relative, `..`-free path can still
-   escape through a symlink -- canonicalize both the include root
-   (`base_dir`) and the resolved target path (resolving all symlinks,
-   including a chain of them), then require the canonical target to be
-   contained within the canonical root (`target.starts_with(root)` on the
-   canonicalized forms). A target that escapes the root through *any*
-   number of intermediate symlinks MUST be denied, exactly as if it had
-   used a literal `..`.
+The **allowed root** is the directory of the entry document, or an include
+root the host configures. It is fixed for the whole evaluation: an included
+file resolves its own include paths relative to its own directory (§3), but
+containment is always checked against the same root.
+
+1. An absolute include path MUST be denied, whatever the traversal setting.
+2. A path with a textual `..` component MUST be denied unless the host has
+   opted into `allow_parent_traversal` (cheap, pre-filesystem check).
+3. Independently, and whatever the traversal setting -- because a purely
+   relative, `..`-free path can still escape through a symlink --
+   canonicalize both the allowed root and the resolved target path
+   (resolving all symlinks, including a chain of them), then require the
+   canonical target to be contained within the canonical root. A target
+   that escapes the root through *any* number of intermediate symlinks or
+   `..` components MUST be denied. With `allow_parent_traversal`, `..` can
+   move between directories inside the root (`sub/a.scor` including
+   `../theme.scor`), never out of it.
+
+Details of step 3:
+
+- An empty or relative root (the directory of `main.scor` named on a
+  command line is `""`) MUST be made absolute against the current
+  directory before it is canonicalized.
+- If the target does not exist, containment is checked on its nearest
+  existing ancestor directory instead. If that is inside the root, the
+  include goes on and fails with `scorium::eval::include_io`; if it is
+  outside, the include is denied.
+- If the root or the path being checked cannot be canonicalized for any
+  other reason, the include MUST be denied (fail closed).
+- Containment compares whole path components: `/srv/app2` is not inside
+  `/srv/app`. A root of `/` contains every path.
 
 Concretely: given a root at `root/` containing `root/config.sc`, an
 `include "../secret.sc"` MUST be denied after canonicalization -- and so
@@ -183,8 +203,10 @@ resolving outside `root/`, even though its literal path contains no `..`
 and is not absolute. Implementations MUST NOT rely on textual path
 inspection alone; symlink-based containment bypass is exactly the failure
 mode canonicalization exists to close. `scorium-rs`'s `exec_include`
-(`crates/scorium-lua/src/eval.rs`) implements this two-step check and is
-the reference for the algorithm.
+(`crates/scorium-lua/src/eval.rs`) implements the two checks for the
+default policy, but skips both the absolute-path and the canonical check
+when `allow_parent_traversal` is on; this section, not that code, is the
+reference.
 
 ## Installations without the Lua runtime
 

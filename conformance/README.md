@@ -61,7 +61,10 @@ Or, for a fixture that needs more than one file (`include`):
 `files`/`entry` is an addition beyond a single `source` string -- needed
 because the original three-file-per-fixture idea had nowhere to put a
 second `.scor` file, and `include` fixtures need at least two. A fixture
-uses exactly one of `source` or `files`+`entry`, never both.
+uses exactly one of `source` or `files`+`entry`, never both. A `files` key
+may contain `/`-separated directories (`"sub/a.scor"`); the harness creates
+them. The directory that receives the files is the include root, and nothing
+else is written next to it.
 
 ### Runtime options
 
