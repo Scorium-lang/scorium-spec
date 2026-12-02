@@ -97,3 +97,28 @@ This version is a minor-version change with incompatible parts:
   behavior.
 - Script body scanning skips Lua strings, long strings and comments when
   matching braces (§1).
+- Words are lexed by one rule (§1, Words): a digit-led word that is not
+  exactly a number or duration is a bare string (`1920x1080`,
+  `2024-01-15`, `1+2`); `==` between word characters is a squeezed
+  operator; `.5` is a float; `'` is not a word character.
+- An integer literal above the `Int` range is
+  `scorium::lex::integer_out_of_range`, including `-9223372036854775808`.
+- Comparisons are non-associative; any primary can start a postfix chain;
+  a second item on the same line is a parse error; comments may appear
+  inside expressions (§1).
+- A leaf-shaped `key = value` reassigns only a `local` declared since the
+  innermost node body was entered; parameters and loop variables are never
+  reassigned (§1, §3).
+- A bare `return` never reads the next line; all-`Int` `for` loops are
+  exact; `$a-b` interpolates `a-b`; strings order by code point (§1-§3).
+- New limits: evaluation steps, string size, list size and parser nesting
+  depth, with new diagnostic codes (§3, §5, §6).
+- Include containment stays on with `allow_parent_traversal`, against a
+  root fixed for the evaluation, and fails closed (§6). A host function
+  that returns no value is a `type_error` (§6).
+- Formatter: unary operands of unary operators and comparison operands of
+  comparisons keep parentheses; floats and durations print shortest plain
+  digits; colors print upper case; no blank line opens a block or the
+  document; comments before a closing `}` or `end` are kept (§4).
+- `parse --json` and `eval --json` print one JSON value on failure too
+  (`tooling/README.md`).

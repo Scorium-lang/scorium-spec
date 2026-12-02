@@ -14,6 +14,12 @@ own package-version changelog.
   becomes an exact allowlist with limits that `pcall` cannot catch (§6);
   script body scanning skips Lua strings and comments (§1). Added a draft
   corpus under `conformance/next/`.
+- Drafted core-language decisions for the next version on the `core-fixes`
+  branch: one word-lexing rule with `scorium::lex::integer_out_of_range`,
+  reassignment boundaries, non-associative comparisons, evaluation step,
+  string, list and nesting limits, fail-closed include containment, and
+  formatter rules. Added fixtures under `conformance/next/` and
+  `conformance/next/PENDING.md`.
 
 - Added tooling contract v1 for CLI exit status, machine diagnostics, and the
   portable syntax-tree encoding.

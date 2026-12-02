@@ -292,6 +292,13 @@ decoded.
 - new `sandbox/lua-*.json` fixtures for the allowlist and terminal limits;
 - a new `formatter/script-body-with-braces.json` fixture for §1's body
   scanning.
+- new core-language fixtures for word lexing and integer range, non-associative
+  comparisons, postfix chains, one item per line, comments inside
+  expressions, reassignment boundaries, bare `return`, exact integer `for`
+  loops, dashed interpolation names, string order, include containment,
+  host functions without a result, the evaluation step, string, list and
+  nesting limits, and formatter output (§1-§6). `next/PENDING.md` lists
+  which of them each port does not pass yet.
 
 No fixture in `next/` uses `lua` as a capability.
 
