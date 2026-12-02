@@ -1,0 +1,34 @@
+{
+  "name": "comments inside an expression or a list are skipped",
+  "source": "x = 1 + --[[ c ]] 2\ny = [1, -- c\n2]\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "3"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "y",
+        "value": {
+          "type": "list",
+          "value": [
+            {
+              "type": "int",
+              "value": "1"
+            },
+            {
+              "type": "int",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

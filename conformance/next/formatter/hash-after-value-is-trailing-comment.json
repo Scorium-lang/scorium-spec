@@ -1,0 +1,5 @@
+{
+  "name": "a # after a complete value formats as a trailing comment",
+  "input": "x = 1 #ffffff\n",
+  "output": "x = 1 # ffffff\n"
+}

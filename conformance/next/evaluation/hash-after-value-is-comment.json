@@ -1,0 +1,17 @@
+{
+  "name": "a # after a complete value starts a comment even before hex digits",
+  "source": "x = 1 #ffffff\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

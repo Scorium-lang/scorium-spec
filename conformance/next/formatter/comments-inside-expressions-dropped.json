@@ -1,0 +1,5 @@
+{
+  "name": "the formatter drops comments inside expressions and lists",
+  "input": "x = 1 + --[[ c ]] 2\ny = [1, -- c\n2]\n",
+  "output": "x = 1 + 2\ny = [1, 2]\n"
+}
