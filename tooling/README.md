@@ -62,7 +62,13 @@ implementation's native AST.
 
 ## Capabilities
 
-The tooling behavior is shared across ports. Runtime capabilities may differ:
-Rust executes `script {}` through its sandboxed Lua runtime; JavaScript and Go
-intentionally report `scorium::eval::script_error`. A missing capability is an
-explicit diagnostic, never silent success.
+The tooling behavior is shared across ports. From the next language version
+every port executes `script {}` under the Scorium Lua profile (spec §7); an
+installation without its Lua add-on reports `scorium::eval::script_error`.
+A missing capability is an explicit diagnostic, never silent success.
+
+## Script output
+
+Messages a script sends to the log sink with `print` (spec §3) are written
+to standard error, one message per line, in every mode. They never appear
+on standard output, so `--json` output stays exactly one JSON value.

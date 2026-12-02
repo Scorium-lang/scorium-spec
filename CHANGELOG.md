@@ -6,6 +6,15 @@ own package-version changelog.
 
 ## [Unreleased]
 
+- Drafted the next language version (number not yet assigned) on the
+  `lua-profile` branch: Lua `script {}` execution is required of every
+  implementation under the new Scorium Lua profile 1 (§7); scripts gain
+  script functions callable from expressions, the ordered `scor` emit API,
+  exported callbacks and a log sink for `print` (§3); the Lua sandbox
+  becomes an exact allowlist with limits that `pcall` cannot catch (§6);
+  script body scanning skips Lua strings and comments (§1). Added a draft
+  corpus under `conformance/next/`.
+
 - Added tooling contract v1 for CLI exit status, machine diagnostics, and the
   portable syntax-tree encoding.
 - Replaced the feature-count roadmap with six delivered user workflows and
