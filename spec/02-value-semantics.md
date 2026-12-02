@@ -80,6 +80,8 @@ MUST NOT be reimplemented as C-style falsy-zero.
   `scorium::eval::type_error`, naming both operand types.
 - Unary `-` on `Int` uses checked negation (overflow error on
   `Int::MIN`); unary `-` on `Float` is ordinary negation.
+- An integer literal outside the `Int` range never reaches arithmetic: it
+  is a lex error, `scorium::lex::integer_out_of_range` (§1, Integer range).
 
 ## Comparison (`< > <= >= == ~=`)
 

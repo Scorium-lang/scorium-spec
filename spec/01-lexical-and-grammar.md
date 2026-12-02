@@ -74,6 +74,10 @@ number     ::= int | float
 quoted_str ::= '"' { char_or_escape } '"'
 ```
 
+`digit` is an ASCII digit `0`-`9`. Numbers, durations, keywords and bare
+strings are all read from one token shape, the **word**; see "Words" below
+for how a word is cut out of the source and then classified.
+
 A duration without a unit is **not** a duration -- it is an integer or
 float. Whether a unitless number is accepted where a duration is expected
 is a schema-level decision (rejected by default; see §2 Value semantics).
@@ -92,10 +96,88 @@ logic_op ::= 'and' | 'or'
 unary_op ::= '-' | 'not'
 ```
 
-Binary operators require spaces on **both sides** inside an expression.
-`base*2` MUST be rejected by the lexer as a squeezed operator, with a
-diagnostic suggesting `base * 2`. This is deliberate: it stops `base*2`
-from being silently read as a bare string.
+Binary operators are written with spaces around them (`base * 2`). An
+operator written directly between two word characters is **squeezed**, and
+the words section below defines what happens to it: `+` and `-` become part
+of the word (`SUPER+Return`, `2024-01-15`), and every other binary operator
+MUST be rejected by the lexer as `scorium::lex::squeezed_operator`, with a
+diagnostic suggesting the spaced form (`base*2` suggests `base * 2`). This is
+deliberate: it stops `base*2` from being silently read as a bare string.
+
+### Words
+
+A word is the token that carries numbers, durations, keywords, identifiers
+and bare strings. Words are cut out of the source by this rule, derived from
+`scorium-rs`'s lexer (`scan_word_or_operator`, `classify_word`):
+
+```
+word_char  ::= any character except whitespace and the delimiters
+               ( ) [ ] { } , " ' @ = #
+operator   ::= '<=' | '>=' | '~=' | '+' | '-' | '*' | '/' | '%' | '<' | '>'
+```
+
+Two-character operators are matched before one-character ones.
+
+1. A word starts at a `word_char` that does not start an `operator` and does
+   not start `--`. (An `operator` at that position is its own token; `--`
+   starts a comment.)
+2. The word extends over the following `word_char`s. It ends before
+   whitespace, a delimiter, `--`, or the end of input.
+3. When the scan reaches an `operator` inside a word, look at the character
+   directly after the operator. If it is a `word_char` and does not start
+   `--`, the operator is squeezed:
+   - a squeezed `+` or `-` becomes part of the word and the scan continues;
+   - a squeezed `*`, `/`, `%`, `<`, `>`, `<=`, `>=` or `~=` MUST raise
+     `scorium::lex::squeezed_operator`.
+
+   Otherwise the word ends before the operator, which is then lexed as its
+   own token.
+4. `=` is a delimiter, so `==` always ends a word. An `==` with a
+   `word_char` directly before it and a `word_char` directly after it is
+   squeezed and MUST raise `scorium::lex::squeezed_operator` (`1==2`,
+   `a==b`). A single `=` is never squeezed (`port=8080` is a leaf).
+5. `'` is a delimiter only so that it never joins a word. Outside a quoted
+   string, a comment or a `script {}` body it MUST raise
+   `scorium::lex::unexpected_char`; Scorium strings use `"`.
+
+A finished word is then classified, first match wins:
+
+1. a reserved word (see "Reserved words") is that keyword;
+2. `digit { digit }` is an `int` (see "Integer range" below);
+3. `digit { digit } '.' digit { digit }` or `'.' digit { digit }` is a
+   `float`, so `.5` is `Float(0.5)`;
+4. a `number` (rule 2 or 3) followed directly by a `unit` that ends the word
+   is a `duration`, so `.5s` is a half-second duration. The amount of a
+   duration is a float, so its digits are not range-checked:
+   `10000000000000000000ms` is a valid duration;
+5. anything else is a bare word: an identifier, a bare string, a dotted
+   bare string, or a bare string with `$name` interpolation, depending on
+   where it appears (see Expressions).
+
+So a word that starts with a digit but is not exactly a number or a
+duration is a bare string, never an error and never arithmetic:
+
+| source | lexes as |
+|---|---|
+| `1920x1080`, `10.0.0.1`, `2024-01-15`, `3270Medium` | bare string |
+| `1st`, `1h`, `1.5e3`, `1e5`, `5.`, `5.s`, `1.2.3s` | bare string |
+| `1+2`, `1-2` | bare string (`+`/`-` squeezed into the word) |
+| `1 + 2`, `1 - 2`, `1 -2`, `1- 2` | `1`, operator, `2` (not squeezed on both sides) |
+| `1*2`, `a/b`, `1<2`, `a~=b`, `1==2`, `a==b` | `scorium::lex::squeezed_operator` |
+| `-5` | `-` then `5` (unary minus applied to `Int(5)`) |
+
+### Integer range
+
+An `int` word whose value is greater than `9223372036854775807` (the
+largest `i64`) MUST raise `scorium::lex::integer_out_of_range`. It is never
+clamped, wrapped, converted to a float, or read as a bare string. This
+applies wherever the word appears, including node headers and list items.
+
+A minus sign is never part of an `int` word (rule 1 above), so
+`-9223372036854775808` is unary minus applied to `9223372036854775808`,
+which is already out of range: it MUST raise
+`scorium::lex::integer_out_of_range`. The smallest `Int` is written as an
+expression, `-9223372036854775807 - 1`.
 
 ---
 

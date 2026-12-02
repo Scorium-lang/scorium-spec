@@ -49,7 +49,8 @@ construct is non-conformant regardless of how reasonable the guess is.
 | `scorium::lex::unexpected_char` | a character not valid at the current lexer position |
 | `scorium::lex::unterminated_string` | `"..."` never closed before EOF/newline |
 | `scorium::lex::unterminated_comment` | `--[[...` never closed with `]]` before EOF |
-| `scorium::lex::squeezed_operator` | a binary operator missing required surrounding spaces (§1) |
+| `scorium::lex::squeezed_operator` | a binary operator other than `+`/`-` written directly between two word characters (§1, Words) |
+| `scorium::lex::integer_out_of_range` | an integer literal greater than `9223372036854775807` (§1, Integer range) |
 
 ### `scorium::parse::*`
 
