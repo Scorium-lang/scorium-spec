@@ -1,0 +1,10 @@
+{
+  "name": "allowing parent traversal does not allow leaving the root",
+  "source": "include \"../outside.scor\"\n",
+  "options": {
+    "allow_parent_traversal": true
+  },
+  "expect_error": {
+    "code": "scorium::eval::include_path_denied"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "a missing target inside the root is an io error, not a denial",
+  "source": "include \"nope/missing.scor\"\n",
+  "expect_error": {
+    "code": "scorium::eval::include_io"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "allowing parent traversal does not allow absolute paths",
+  "source": "include \"/etc/hosts\"\n",
+  "options": {
+    "allow_parent_traversal": true
+  },
+  "expect_error": {
+    "code": "scorium::eval::include_path_denied"
+  }
+}

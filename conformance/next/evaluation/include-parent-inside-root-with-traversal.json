@@ -1,0 +1,33 @@
+{
+  "name": "with parent traversal allowed, .. may move between directories inside the root",
+  "files": {
+    "main.scor": "include \"sub/a.scor\"\nx = $accent\n",
+    "sub/a.scor": "include \"../theme.scor\"\n",
+    "theme.scor": "@accent = teal\n"
+  },
+  "entry": "main.scor",
+  "options": {
+    "allow_parent_traversal": true
+  },
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "include",
+        "path": "sub/a.scor"
+      },
+      {
+        "kind": "include",
+        "path": "../theme.scor"
+      },
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "string",
+          "value": "teal"
+        }
+      }
+    ]
+  }
+}

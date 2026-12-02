@@ -1,0 +1,7 @@
+{
+  "name": "an absolute include path is denied",
+  "source": "include \"/etc/hosts\"\n",
+  "expect_error": {
+    "code": "scorium::eval::include_path_denied"
+  }
+}
