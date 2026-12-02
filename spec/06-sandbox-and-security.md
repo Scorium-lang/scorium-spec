@@ -1,21 +1,20 @@
 # 6. Sandbox and security rules
 
-**Status: stable and normative for language version `0.2.1`.
-Derived from `crates/scorium-lua/src/runtime.rs`.**
+**Status: draft for the next language version; the `0.2.1` text is at tag
+`v0.2.1`. Derived from `crates/scorium-lua/src/runtime.rs` and the Lua
+runtime research in `docs/research/lua-runtimes-2026-12.md`.**
 
 ## Resource limits
 
-Every evaluator MUST expose and enforce the loop and function-depth limits as
-host-configurable knobs. An evaluator that executes `script {}` MUST also
-expose and enforce the script instruction and Lua memory limits. Names below
-are concepts, not required API identifier spellings:
+Every evaluator MUST expose and enforce all four limits as host-configurable
+knobs. Names below are concepts, not required API identifier spellings:
 
 | limit | `scorium-rs` default | enforcement |
 |---|---|---|
 | loop budget (total `for`/`while` iterations per evaluation) | 1,000,000 | `scorium::eval::loop_budget_exceeded` |
 | function call depth (`fn` nesting) | 256 | `scorium::eval::call_depth_exceeded` |
-| script instruction budget (Lua VM instructions per `script {}`, only relevant when Lua execution is supported) | 50,000,000 | script execution aborts; surfaces as `scorium::eval::script_error` |
-| Lua memory limit (bytes the Lua state may allocate; `0` disables it) | 64 MiB | Lua allocation failure surfaces as `scorium::eval::script_error` |
+| script instruction budget (work per script entry, §3) | 50,000,000 | the script entry aborts; surfaces as `scorium::eval::script_error` |
+| script memory limit (bytes the script session may hold; `0` disables it) | 64 MiB | the script entry aborts; surfaces as `scorium::eval::script_error` |
 
 These are `scorium-rs`'s current default values, listed here as
 reasonable starting points, not as fixed normative numbers -- see §3 for
@@ -23,30 +22,103 @@ the full statement of what's normative (the limit's existence,
 configurability, and error path) versus what's an implementation choice
 (the default value). A future named **compatibility profile** could pin
 these defaults for cross-implementation comparison, but no such profile
-is defined in `0.2.1`.
+is defined in this version.
 
-## Lua sandbox scope
+## Lua sandbox
 
-`scorium-rs` runs `script {}` in a restricted Lua state exposing only
-`math`, `string`, and `table` from the standard library -- explicitly
-**not** `io`, `os`, `package`, `debug`, or any process/network access.
+The sandbox is an **allowlist**. A script environment (§3, Block
+environment) MUST contain exactly the names below from the Lua standard
+library, plus `scor`, the converted Scorium values and the host functions
+§3 adds. Every other standard-library global, library table and library
+function MUST be absent (nil), including through any indirect route such as
+the string metatable.
 
-The security outcome is normative, not the Lua VM's module names. A script
-MUST NOT gain filesystem, process, network, unrestricted environment,
-dynamic native-module loading, or debug-introspection capability except
-through a host function deliberately registered as such. Exposing only
-`math`, `string`, and `table` is one conforming allowlist; another Lua VM MAY
-organize safe primitives differently while preserving the same outcome.
+| name | allowed members |
+|---|---|
+| base functions | `assert`, `error`, `ipairs`, `next`, `pairs`, `pcall`, `rawequal`, `rawget`, `rawlen`, `rawset`, `select`, `setmetatable`, `tonumber`, `tostring`, `type`, `xpcall`, `print` (log sink, §3), `_G`, `_VERSION` |
+| `string` | `byte`, `char`, `find`, `format`, `gmatch`, `gsub`, `len`, `lower`, `match`, `rep`, `reverse`, `sub`, `upper` |
+| `table` | `concat`, `insert`, `move`, `pack`, `remove`, `sort`, `unpack` |
+| `math` | `abs`, `acos`, `asin`, `atan`, `ceil`, `cos`, `exp`, `floor`, `fmod`, `huge`, `log`, `max`, `maxinteger`, `min`, `mininteger`, `modf`, `pi`, `sin`, `sqrt`, `tan`, `tointeger`, `type`, `ult` |
+| `utf8` | `char`, `charpattern`, `codepoint`, `codes`, `len`, `offset` |
+
+Explicitly absent, among others: `load`, `loadfile`, `dofile`, `require`,
+`collectgarbage`, `getmetatable`, `warn`, `coroutine`, `io`, `os`,
+`package`, `debug`, `string.dump`, `string.pack`, `string.packsize`,
+`string.unpack`, `math.random`, `math.randomseed`, and the Lua 5.3
+compatibility math functions (`math.atan2`, `math.cosh`, `math.sinh`,
+`math.tanh`, `math.pow`, `math.frexp`, `math.ldexp`, `math.log10`).
+
+`_VERSION` is implementation-defined text; scripts MUST NOT branch on it.
+
+Method calls on strings (`("x"):upper()`) MUST resolve to the same
+restricted `string` library. `("x").dump` is nil.
+
+The security outcome that the allowlist guarantees is normative too: a
+script MUST NOT gain filesystem, process, network, environment, clock,
+randomness, native-module loading, bytecode loading, or debug-introspection
+capability, and MUST NOT write to the host process's standard output or
+standard error, except through a host function deliberately registered for
+that purpose.
+
+### Limit exhaustion is terminal
+
+When a script entry exhausts its instruction budget or the session's memory
+limit, the entry MUST end with `scorium::eval::script_error`. No Lua code
+may run after that point within the entry: `pcall` and `xpcall` MUST NOT
+return to the script, and no message handler, `__close` or `__gc`
+metamethod may run script code. A runtime whose own errors are catchable
+by `pcall` MUST add whatever mechanism it needs (for example a latched
+"exhausted" flag re-raised by wrapped `pcall`/`xpcall`) to meet this rule.
+
+```lua
+-- With a small instruction budget this MUST end in script_error.
+while true do
+  pcall(function() while true do end end)
+end
+```
+
+### Instruction budget
+
+The unit of work is implementation-defined (Lua VM instructions, engine
+ticks, or bytecode dispatches) and may be checked at a coarse interval. The
+budget MUST also bound work done inside library functions, so that no
+single library call (for example pattern matching with `string.find`, or
+`string.rep`) can run without limit. A runtime MAY meet this by charging
+library work to the budget or by capping the sizes such calls accept.
+Fixtures only test budgets far from a script's real cost (an endless loop
+against a small budget, or a trivial script against the default), so
+different units do not change conformance results.
+
+### Memory limit
+
+The memory limit MUST be enforced by every implementation. A runtime that
+can account the bytes its Lua state allocates MUST enforce the limit on
+that count. A runtime that cannot (for example one whose tables live on a
+garbage-collected host heap) MUST instead enforce size caps that bound
+memory growth:
+
+- no single string created by script code may be longer than the memory
+  limit in bytes;
+- the total number of table slots created by script code in the session
+  may not exceed the memory limit divided by 16.
+
+Either way, exceeding the limit is terminal for the entry as stated above.
+What exactly is counted, and where the cut-off falls, is implementation-
+defined; fixtures only test gross overruns.
+
+### No hidden state across sessions
+
+Two evaluations never share a script session. Within a session, blocks
+share only what §3 specifies (exported script functions and the Lua state
+those functions close over).
 
 ## Host function/value registry
 
 A single registry mechanism registers host functions and values. They are
 reachable from plain Scorium expressions (`f(a, b)`, bare identifier
-reference) and, when Lua execution is supported, from `script {}` bodies --
-"one registry, multiple surfaces." A Lua-capable implementation MUST preserve
-this property: a host function registered once is callable from both surfaces
-without separate registration. An implementation without Lua execution still
-MUST provide the plain-expression registry surface.
+reference) and from `script {}` bodies -- "one registry, multiple surfaces."
+A host function registered once MUST be callable from both surfaces without
+separate registration.
 
 ## `include` path policy
 
@@ -89,9 +161,10 @@ mode canonicalization exists to close. `scorium-rs`'s `exec_include`
 (`crates/scorium-lua/src/eval.rs`) implements this two-step check and is
 the reference for the algorithm.
 
-## Implementations without Lua execution
+## Installations without the Lua runtime
 
-An implementation without `script {}` execution has no Lua sandbox surface,
-but still owns every other rule in this section. Include path policy, loop
-budget, and function-call depth are language-core requirements. Section 7's
-possible conformance-level names do not change the `0.2.1` requirements.
+An installation that lacks its Lua runtime (for example a base package used
+without its Lua add-on, §7) has no Lua sandbox surface but still owns every
+other rule in this section, and MUST raise `scorium::eval::script_error`
+when evaluation reaches a `script {}` block. Such an installation does not
+satisfy a conformance claim for this version on its own.
