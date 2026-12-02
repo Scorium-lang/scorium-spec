@@ -1,0 +1,25 @@
+{
+  "name": "a leaf named like the loop variable is a leaf, not a reassignment",
+  "source": "for i = 1, 2 do\n    i = i * 10\nend\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "i",
+        "value": {
+          "type": "int",
+          "value": "10"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "i",
+        "value": {
+          "type": "int",
+          "value": "20"
+        }
+      }
+    ]
+  }
+}

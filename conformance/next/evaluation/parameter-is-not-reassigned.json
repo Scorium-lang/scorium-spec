@@ -1,0 +1,25 @@
+{
+  "name": "a leaf named like a parameter is a leaf, not a reassignment",
+  "source": "fn f(a) {\n    a = a + 1\n    return a\n}\nx = f(1)\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

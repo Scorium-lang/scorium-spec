@@ -1,0 +1,24 @@
+{
+  "name": "a local declared outside a node is not reassigned inside it",
+  "source": "local port = 1\nserver {\n    port = port\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "1"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

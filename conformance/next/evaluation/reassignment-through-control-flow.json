@@ -1,0 +1,17 @@
+{
+  "name": "a local is reassigned from inside if and loop bodies outside any node",
+  "source": "local n = 0\nif true then\n    n = 5\nend\nfor i = 1, 2 do\n    n = n + i\nend\nx = n\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "8"
+        }
+      }
+    ]
+  }
+}

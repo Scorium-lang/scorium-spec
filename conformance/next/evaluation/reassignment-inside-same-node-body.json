@@ -1,0 +1,24 @@
+{
+  "name": "a local declared in a node body is reassigned in that body",
+  "source": "server {\n    local n = 0\n    while n < 3 do\n        n = n + 1\n    end\n    count = n\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "count",
+            "value": {
+              "type": "int",
+              "value": "3"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

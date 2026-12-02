@@ -1,0 +1,24 @@
+{
+  "name": "a parameter copied into a node leaf of the same name emits the leaf",
+  "source": "fn svc(port) {\n    service {\n        port = port\n    }\n}\nsvc(8080)\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "service",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "8080"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

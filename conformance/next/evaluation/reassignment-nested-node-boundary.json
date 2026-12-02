@@ -1,0 +1,39 @@
+{
+  "name": "a nested node body is a new boundary for its parent's locals",
+  "source": "outer {\n    local m = 1\n    inner {\n        m = 2\n    }\n    m = m + 10\n    total = m\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "outer",
+        "header": null,
+        "children": [
+          {
+            "kind": "node",
+            "name": "inner",
+            "header": null,
+            "children": [
+              {
+                "kind": "leaf",
+                "key": "m",
+                "value": {
+                  "type": "int",
+                  "value": "2"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "leaf",
+            "key": "total",
+            "value": {
+              "type": "int",
+              "value": "11"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
