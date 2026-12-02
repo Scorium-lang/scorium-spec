@@ -1,7 +1,8 @@
 # 5. Diagnostic model
 
-**Status: stable for language version `0.2.1`. The code catalog and minimum
-structure below are normative; message text and rendering are not. Derived
+**Status: draft for the next language version; the `0.2.1` text is at tag
+`v0.2.1`. The code catalog and minimum structure below are normative;
+message text and rendering are not. Derived
 from `crates/scorium-core/src/diagnostic.rs` (lex/parse),
 `crates/scorium-lua/src/error.rs` (eval), and
 `crates/scorium-schema/src/error.rs` (schema).**
@@ -17,8 +18,8 @@ from `crates/scorium-core/src/diagnostic.rs` (lex/parse),
   translate message text, as long as the code and the required structured
   fields (below) are present.
 - Fields beyond the minimum structure below, such as `name` and
-  `suggestion`, are optional implementation metadata in `0.2.1` unless the
-  code catalog explicitly requires them.
+  `suggestion`, are optional implementation metadata unless the code
+  catalog explicitly requires them.
 
 ## Required structure
 
@@ -33,13 +34,13 @@ Every diagnostic MUST carry, at minimum:
 ## The explicit-error requirement
 
 Restated from the multi-language discussion because it is easy to violate
-silently in a new implementation: any construct an implementation does not
-support (including `script {}` execution in an implementation without Lua)
-MUST raise a diagnostic with a defined code. Silently
+silently in a new implementation: any construct an implementation or
+installation cannot execute (including `script {}` in an installation
+without its Lua add-on, §7) MUST raise a diagnostic with a defined code. Silently
 ignoring, no-op'ing, or best-effort-guessing a value for an unsupported
 construct is non-conformant regardless of how reasonable the guess is.
 
-## Code catalog (language version `0.2.1`)
+## Code catalog
 
 ### `scorium::lex::*`
 
@@ -65,7 +66,7 @@ construct is non-conformant regardless of how reasonable the guess is.
 | code | condition |
 |---|---|
 | `scorium::eval::undefined_interpolation` | `$name` with no matching `@`-variable |
-| `scorium::eval::unknown_function` | a call to a name that is neither a host function nor a Scorium `fn` |
+| `scorium::eval::unknown_function` | a call to a name that is not a user function (Scorium `fn` or script function) or host function, including a host callback call by name (§3) |
 | `scorium::eval::return_outside_function` | `return` evaluated while no Scorium function call is active |
 | `scorium::eval::type_error` | an operation applied to a value type it doesn't support (arithmetic, comparison, member access, call arity/type) |
 | `scorium::eval::division_by_zero` | `/` or `%` with a zero divisor |
@@ -75,7 +76,7 @@ construct is non-conformant regardless of how reasonable the guess is.
 | `scorium::eval::include_cycle` | see note above |
 | `scorium::eval::include_io` | the included file could not be read |
 | `scorium::eval::include_parse` | the included file failed to parse |
-| `scorium::eval::script_error` | script execution is unsupported, failed, or exceeded a script-runtime limit |
+| `scorium::eval::script_error` | a script entry failed: Lua syntax or runtime error, a value that does not cross the bridge, a `scor` API misuse, an exhausted instruction budget or memory limit, or a missing Lua runtime (§3, §6) |
 | `scorium::eval::loop_budget_exceeded` | total loop iterations exceeded the configured limit |
 | `scorium::eval::call_depth_exceeded` | `fn` call nesting exceeded the configured limit |
 
@@ -102,18 +103,22 @@ but never raised. This is not
 two distinct real conditions, just one live diagnostic and one vestigial
 duplicate.
 
-**Normative for `0.2.1`: `scorium::eval::include_cycle` is the only
-include-cycle code.** `scorium::include::cycle` MUST NOT be treated as
+**Normative: `scorium::eval::include_cycle` is the only include-cycle
+code.** `scorium::include::cycle` MUST NOT be treated as
 part of the spec -- a new implementation should not invent a
 parse-time-vs-eval-time distinction here that doesn't actually exist in
 the verified behavior. (Separately, `scorium-rs` itself carries dead
 code defining the unused variant -- worth a small cleanup there at some
 point, but that's a `scorium-rs` housekeeping change, not a spec
-concern, and out of scope for this specification version.)
+concern.)
 
 ## Message language and additional fields
 
 Implementations MAY localize diagnostic messages and help text. Codes remain
 ASCII and stable across locales. Additional structured fields are encouraged
-for tooling but are not cross-language conformance requirements in `0.2.1`,
-except that `duplicate_key` carries both relevant spans as stated above.
+for tooling but are not cross-language conformance requirements, except
+that `duplicate_key` carries both relevant spans as stated above.
+
+A `script_error` raised from inside a script entry SHOULD carry the span of
+the `script {}` block, or of the Scorium call that started the entry. The
+Lua line number, when known, belongs in the message, not in the code.

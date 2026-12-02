@@ -1,12 +1,13 @@
 # 4. Canonical formatter behavior
 
-**Status: stable and normative for language version `0.2.1` for
+**Status: draft for the next language version, unchanged in substance from
+`0.2.1` (tag `v0.2.1`), and normative for
 any implementation that claims to provide `fmt`. Derived from
 `crates/scorium-format/src/printer.rs`.**
 
 ## Whether formatting is required
 
-Providing a formatter is optional in language version `0.2.1`. An
+Providing a formatter is optional. An
 implementation that exposes `fmt`, `format`, or an equivalent formatter API
 MUST follow this entire section and the formatter fixtures.
 
@@ -83,7 +84,7 @@ MUST follow this entire section and the formatter fixtures.
   print their literal parts verbatim and re-emit `$name` for each
   interpolation part.
 - Lists print as `[a, b, c]` -- comma-space separated, no trailing comma.
-- Version `0.2.1` performs no automatic line wrapping for any construct,
+- This version performs no automatic line wrapping for any construct,
   regardless of line length.
 
 ## Idempotency requirement
