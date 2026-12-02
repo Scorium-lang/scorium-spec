@@ -1,15 +1,16 @@
 # 1. Lexical structure and grammar
 
-**Status: stable and normative for language version `0.2.1`. Derived from
-`scorium-rs`'s parser (`crates/scorium-core/src/{lexer,parser}.rs`) and
-cross-checked by `scorium-js` against the shared conformance corpus.**
+**Status: draft for the next language version; the `0.2.1` text is at tag
+`v0.2.1`. Derived from `scorium-rs`'s parser
+(`crates/scorium-core/src/{lexer,parser}.rs`) and cross-checked by
+`scorium-js` against the shared conformance corpus.**
 
 Notation is extended-BNF-ish, written for readability over formality.
 `{ x }` means zero or more; `[ x ]` means optional; alternatives are
 separated by `|`.
 
 Every implementation MUST accept and reject input identically per this
-grammar for language version `0.2.1`. Where behavior described here
+grammar. Where behavior described here
 turns out to diverge from what `scorium-rs` actually does, that is a bug
 to fix explicitly (in the spec or in `scorium-rs`), not something a new
 implementation should silently match by copying Rust's behavior without
@@ -40,7 +41,7 @@ expected (after `=`, inside a list, as a function argument). A `#` starting
 a token where a statement or value is not expected begins a line comment.
 
 Block comments do not nest (nesting is explicitly out of scope for
-`0.2.1` -- see Roadmap alignment below).
+this version -- see Roadmap alignment below).
 
 ### Identifiers and markers
 
@@ -173,14 +174,48 @@ node body, and may carry a value. A `return` outside a function is invalid and
 MUST raise `scorium::eval::return_outside_function`; it must never silently
 truncate document or node evaluation.
 
-A `script { }` body is raw Lua text handed verbatim to a sandboxed Lua
-runtime -- it MUST NOT be transpiled or reformatted. Lua execution is an
-optional implementation capability in `0.2.1`. An implementation without it
-MUST still parse, preserve, and format the production and MUST raise
+A `script { }` body is raw Lua text handed verbatim to the sandboxed Lua
+runtime -- it MUST NOT be transpiled or reformatted. It is executed under
+the Scorium Lua profile (§7) with the evaluation rules in §3 and the sandbox
+in §6. Every implementation MUST execute it; an installation that lacks its
+Lua runtime (for example a base package without the Lua add-on, §7) MUST
+still parse, preserve, and format the production and MUST raise
 `scorium::eval::script_error` when evaluation reaches it, rather than failing
 generically, executing the body as its host language, or silently skipping
-it. Section 7 discusses a possible future naming scheme for capabilities but
-is not normative.
+it.
+
+#### Script body scanning
+
+The body is the text between the opening `{` and its matching `}`. Because
+the body is Lua, not Scorium, the matching `}` MUST be found by scanning the
+text with these rules, in order, at each position:
+
+1. A `"` or `'` starts a Lua short string. Skip to the next unescaped
+   occurrence of the same quote character; a `\` skips the character after
+   it. Braces inside the string are not counted.
+2. `--` followed by a long bracket opener (`[`, zero or more `=`, `[`)
+   starts a Lua long comment. Skip to the matching closer (`]`, the same
+   number of `=`, `]`).
+3. Any other `--` starts a Lua line comment. Skip to the end of the line.
+4. A long bracket opener outside a comment starts a Lua long string. Skip to
+   its matching closer.
+5. `{` increments the depth and `}` decrements it. The `}` that brings the
+   depth to zero ends the body.
+
+Braces inside Lua strings and comments therefore never end the body:
+
+```scor
+script {
+  local close = "}"   -- a lone } in a comment
+  local long = [[ { ]]
+}
+```
+
+An unterminated long string or long comment, or input that ends before the
+matching `}`, MUST raise `scorium::parse::unexpected_eof`. The scanner does
+not validate the Lua itself; a short string left open on its line is
+skipped to the next matching quote, and any resulting Lua syntax error is
+reported when the block is evaluated, as `scorium::eval::script_error`.
 
 ### Includes
 
@@ -222,7 +257,7 @@ escape     ::= '\' ('"' | '\' | 'n' | 't' | 'r')
 
 `$name` interpolation is allowed **only** inside a bare string. Inside a
 quoted string, `$name` is literal text. Escapes beyond `\" \\ \n \t \r`
-(e.g. `\u{...}`) are out of scope for `0.2.1`.
+(e.g. `\u{...}`) are out of scope for this version.
 
 ### Identifier resolution
 
@@ -284,7 +319,7 @@ namespace defined in §5).
 
 ---
 
-## Roadmap alignment for `0.2.1`
+## Roadmap alignment
 
 Explicitly out of scope for this spec version (tracked as future spec
 versions once there is a concrete need, not implied by their absence
@@ -295,15 +330,15 @@ here):
   *type* extension point (validating an already-parsed value) is a
   runtime/schema concern, not a grammar concern, and is unaffected.
 - Generic `for` over tables/iterators -- only the numeric `for` is
-  specified. (A Lua-capable implementation's `script { }` body may still
-  use Lua's own generic `for`; that is Lua's grammar, not Scorium's.)
+  specified. (A `script { }` body may still use Lua's own generic `for`;
+  that is Lua's grammar, not Scorium's.)
 - A `.scor`-based schema file format.
 - String escapes beyond `\" \\ \n \t \r`.
 - Block-comment nesting and comment tracking inside expressions/lists.
 
 ## Error recovery and portability
 
-Version `0.2.1` standardizes which inputs are accepted, the diagnostic code
+This version standardizes which inputs are accepted, the diagnostic code
 for specified failures, and the requirement that a diagnostic carry a span.
 Recovery after the first syntax error, the number of additional diagnostics,
 and exact recovery spans are implementation behavior. A parser MAY stop at
