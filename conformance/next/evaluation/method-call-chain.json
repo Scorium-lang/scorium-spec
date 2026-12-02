@@ -1,0 +1,17 @@
+{
+  "name": "a member call can follow a call",
+  "source": "@c = #808080\na = c.darken(0.5).lighten(0.5)\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "color",
+          "value": "#A0A0A0FF"
+        }
+      }
+    ]
+  }
+}

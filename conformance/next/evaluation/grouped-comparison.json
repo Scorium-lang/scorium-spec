@@ -1,0 +1,17 @@
+{
+  "name": "a parenthesized comparison can be compared",
+  "source": "x = (1 < 2) == true\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

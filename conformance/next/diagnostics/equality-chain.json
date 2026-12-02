@@ -1,0 +1,7 @@
+{
+  "name": "== cannot be chained without parentheses",
+  "source": "x = 1 == 1 == true\n",
+  "expect_error": {
+    "code": "scorium::parse::unexpected_token"
+  }
+}

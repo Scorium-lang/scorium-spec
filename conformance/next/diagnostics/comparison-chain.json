@@ -1,0 +1,7 @@
+{
+  "name": "comparison operators are non-associative",
+  "source": "x = 1 < 2 < 3\n",
+  "expect_error": {
+    "code": "scorium::parse::unexpected_token"
+  }
+}

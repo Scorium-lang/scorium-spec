@@ -1,0 +1,17 @@
+{
+  "name": "a member call can follow a parenthesized expression",
+  "source": "@c = #808080\na = (c).darken(0.5)\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "color",
+          "value": "#404040FF"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "a comparison used as a comparison operand keeps its parentheses",
+  "input": "x = (1 == 1) == true\ny = 1 == (1 == true)\n",
+  "output": "x = (1 == 1) == true\ny = 1 == (1 == true)\n"
+}

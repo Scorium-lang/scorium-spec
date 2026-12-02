@@ -1,0 +1,7 @@
+{
+  "name": "a second item on the same line is a parse error",
+  "source": "a = 1 b = 2\n",
+  "expect_error": {
+    "code": "scorium::parse::unexpected_token"
+  }
+}

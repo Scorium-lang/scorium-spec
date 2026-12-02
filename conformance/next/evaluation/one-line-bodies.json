@@ -1,0 +1,32 @@
+{
+  "name": "a closing brace or end may follow an item on its line",
+  "source": "n { x = 1 }\nif true then y = 2 end\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "n",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "x",
+            "value": {
+              "type": "int",
+              "value": "1"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "leaf",
+        "key": "y",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

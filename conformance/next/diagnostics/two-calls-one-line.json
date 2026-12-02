@@ -1,0 +1,7 @@
+{
+  "name": "a second call statement on the same line is a parse error",
+  "source": "fn f() {\n}\nf() f()\n",
+  "expect_error": {
+    "code": "scorium::parse::unexpected_token"
+  }
+}

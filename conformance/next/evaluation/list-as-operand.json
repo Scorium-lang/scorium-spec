@@ -1,0 +1,25 @@
+{
+  "name": "a list literal can be the left operand of a whole leaf value",
+  "source": "a = [1] ~= nil\nb = [1, 2] == 3\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "b",
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}
