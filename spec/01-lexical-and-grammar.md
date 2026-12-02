@@ -46,6 +46,15 @@ block_comment::= '--[[' ... ']]'
 `#` is also the color-literal prefix, but only where a **value** is
 expected (after `=`, inside a list, as a function argument). A `#` starting
 a token where a statement or value is not expected begins a line comment.
+In particular, after a complete value a `#` is a comment even when hex
+digits follow it: `x = 1 #ffffff` is the leaf `x = 1` and a comment.
+
+A comment may appear between any two tokens, including inside an
+expression, a list, or a call's argument list. The parser skips it, and it
+does not change where a newline is significant: `x = 1 + --[[ c ]] 2` is
+`Int(3)`, and a line comment inside a list (`[1, -- c` then `2]` on the next
+line) is valid because newlines inside `[...]` are not significant. The
+formatter drops comments in these positions (§4).
 
 Block comments do not nest (nesting is explicitly out of scope for
 this version -- see Roadmap alignment below).
