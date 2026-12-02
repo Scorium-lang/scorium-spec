@@ -1,0 +1,33 @@
+{
+  "name": "a number needs digits after its dot, so these words are bare strings",
+  "source": "a = 5.\nb = 5.s\nc = 1.2.3s\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "string",
+          "value": "5."
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "b",
+        "value": {
+          "type": "string",
+          "value": "5.s"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "c",
+        "value": {
+          "type": "string",
+          "value": "1.2.3s"
+        }
+      }
+    ]
+  }
+}

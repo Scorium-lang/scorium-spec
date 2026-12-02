@@ -1,0 +1,7 @@
+{
+  "name": "a squeezed ~= is a lex error",
+  "source": "x = a~=b\n",
+  "expect_error": {
+    "code": "scorium::lex::squeezed_operator"
+  }
+}

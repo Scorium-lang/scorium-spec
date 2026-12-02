@@ -1,0 +1,7 @@
+{
+  "name": "minus is not part of the literal, so -9223372036854775808 is out of range",
+  "source": "x = -9223372036854775808\n",
+  "expect_error": {
+    "code": "scorium::lex::integer_out_of_range"
+  }
+}

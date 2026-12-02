@@ -1,0 +1,25 @@
+{
+  "name": "the largest Int is a valid literal and the smallest is written as an expression",
+  "source": "max = 9223372036854775807\nmin = -9223372036854775807 - 1\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "max",
+        "value": {
+          "type": "int",
+          "value": "9223372036854775807"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "min",
+        "value": {
+          "type": "int",
+          "value": "-9223372036854775808"
+        }
+      }
+    ]
+  }
+}

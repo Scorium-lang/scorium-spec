@@ -1,0 +1,25 @@
+{
+  "name": "a + or - between two word characters is part of the word, not arithmetic",
+  "source": "sum = 1+2\ndifference = 1-2\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "sum",
+        "value": {
+          "type": "string",
+          "value": "1+2"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "difference",
+        "value": {
+          "type": "string",
+          "value": "1-2"
+        }
+      }
+    ]
+  }
+}

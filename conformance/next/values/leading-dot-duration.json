@@ -1,0 +1,17 @@
+{
+  "name": "a duration amount may start with its dot",
+  "source": "x = .5s\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "duration",
+          "value": "0.5s"
+        }
+      }
+    ]
+  }
+}

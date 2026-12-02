@@ -1,0 +1,7 @@
+{
+  "name": "an integer literal above the Int range is a lex error",
+  "source": "x = 9223372036854775808\n",
+  "expect_error": {
+    "code": "scorium::lex::integer_out_of_range"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "an out-of-range integer is a lex error inside a list too",
+  "source": "x = [1, 99999999999999999999]\n",
+  "expect_error": {
+    "code": "scorium::lex::integer_out_of_range"
+  }
+}

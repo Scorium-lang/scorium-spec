@@ -1,0 +1,7 @@
+{
+  "name": "a single quote outside a string, comment or script body is an unexpected character",
+  "source": "x = 'a'\n",
+  "expect_error": {
+    "code": "scorium::lex::unexpected_char"
+  }
+}

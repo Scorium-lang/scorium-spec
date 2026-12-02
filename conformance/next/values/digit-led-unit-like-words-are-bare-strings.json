@@ -1,0 +1,41 @@
+{
+  "name": "a digit-led word with a suffix that is not a duration unit is a bare string",
+  "source": "ordinal = 1st\nhours = 1h\nexponent = 1.5e3\nshort = 1e5\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "ordinal",
+        "value": {
+          "type": "string",
+          "value": "1st"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "hours",
+        "value": {
+          "type": "string",
+          "value": "1h"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "exponent",
+        "value": {
+          "type": "string",
+          "value": "1.5e3"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "short",
+        "value": {
+          "type": "string",
+          "value": "1e5"
+        }
+      }
+    ]
+  }
+}

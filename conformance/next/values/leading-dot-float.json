@@ -1,0 +1,17 @@
+{
+  "name": "a float may start with its dot",
+  "source": "x = .5\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "float",
+          "value": "0.5"
+        }
+      }
+    ]
+  }
+}

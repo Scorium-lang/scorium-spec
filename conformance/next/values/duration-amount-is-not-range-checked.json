@@ -1,0 +1,17 @@
+{
+  "name": "a duration amount is a float, so integer range does not apply",
+  "source": "x = 10000000000000000000ms\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "duration",
+          "value": "10000000000000000000ms"
+        }
+      }
+    ]
+  }
+}

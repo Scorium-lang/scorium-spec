@@ -1,0 +1,41 @@
+{
+  "name": "words that start with a digit but are not numbers are bare strings",
+  "source": "resolution = 1920x1080\naddress = 10.0.0.1\ndate = 2024-01-15\nfont = 3270Medium\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "resolution",
+        "value": {
+          "type": "string",
+          "value": "1920x1080"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "address",
+        "value": {
+          "type": "string",
+          "value": "10.0.0.1"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "date",
+        "value": {
+          "type": "string",
+          "value": "2024-01-15"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "font",
+        "value": {
+          "type": "string",
+          "value": "3270Medium"
+        }
+      }
+    ]
+  }
+}
