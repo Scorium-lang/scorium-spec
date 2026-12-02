@@ -1,0 +1,55 @@
+{
+  "name": "items of a nested list do not count toward the outer list",
+  "source": "x = [[1, 2, 3], [4, 5, 6]]\n",
+  "options": {
+    "max_list_items": 3
+  },
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "list",
+          "value": [
+            {
+              "type": "list",
+              "value": [
+                {
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "type": "int",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "value": [
+                {
+                  "type": "int",
+                  "value": "4"
+                },
+                {
+                  "type": "int",
+                  "value": "5"
+                },
+                {
+                  "type": "int",
+                  "value": "6"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

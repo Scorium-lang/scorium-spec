@@ -1,0 +1,10 @@
+{
+  "name": "the string limit counts UTF-8 bytes, not characters",
+  "source": "x = \"éé\"\n",
+  "options": {
+    "max_string_bytes": 3
+  },
+  "expect_error": {
+    "code": "scorium::eval::string_size_exceeded"
+  }
+}

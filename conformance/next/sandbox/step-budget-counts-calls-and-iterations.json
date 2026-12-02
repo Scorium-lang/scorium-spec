@@ -1,0 +1,11 @@
+{
+  "name": "loop iterations and fn calls share the step budget",
+  "source": "fn f() {\n}\nfor i = 1, 2 do\n    f()\nend\n",
+  "options": {
+    "max_eval_steps": 4
+  },
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

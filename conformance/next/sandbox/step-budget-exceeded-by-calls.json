@@ -1,0 +1,10 @@
+{
+  "name": "fn calls count as steps alongside loop iterations",
+  "source": "fn f() {\n}\nfor i = 1, 2 do\n    f()\nend\n",
+  "options": {
+    "max_eval_steps": 3
+  },
+  "expect_error": {
+    "code": "scorium::eval::step_budget_exceeded"
+  }
+}

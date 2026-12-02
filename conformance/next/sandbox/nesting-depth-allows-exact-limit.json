@@ -1,0 +1,20 @@
+{
+  "name": "eight nested parentheses parse with a nesting limit of 8",
+  "source": "x = ((((((((1))))))))\n",
+  "options": {
+    "max_nesting_depth": 8
+  },
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

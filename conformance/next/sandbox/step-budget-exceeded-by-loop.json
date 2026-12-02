@@ -1,0 +1,10 @@
+{
+  "name": "one iteration past the step limit fails",
+  "source": "for i = 1, 4 do\n    x = i\nend\n",
+  "options": {
+    "max_eval_steps": 3
+  },
+  "expect_error": {
+    "code": "scorium::eval::step_budget_exceeded"
+  }
+}

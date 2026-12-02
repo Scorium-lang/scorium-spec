@@ -1,0 +1,10 @@
+{
+  "name": "interpolation that builds a string past the byte limit fails",
+  "source": "@a = abcdefghij\n@b = $a$a\nx = $b\n",
+  "options": {
+    "max_string_bytes": 19
+  },
+  "expect_error": {
+    "code": "scorium::eval::string_size_exceeded"
+  }
+}

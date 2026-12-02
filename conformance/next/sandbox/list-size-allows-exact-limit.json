@@ -1,0 +1,33 @@
+{
+  "name": "a list exactly at the item limit is allowed",
+  "source": "x = [1, 2, 3]\n",
+  "options": {
+    "max_list_items": 3
+  },
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "list",
+          "value": [
+            {
+              "type": "int",
+              "value": "1"
+            },
+            {
+              "type": "int",
+              "value": "2"
+            },
+            {
+              "type": "int",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

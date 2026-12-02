@@ -1,0 +1,20 @@
+{
+  "name": "a string exactly at the byte limit is allowed",
+  "source": "@a = abcdefghij\n@b = $a$a\nx = $b\n",
+  "options": {
+    "max_string_bytes": 20
+  },
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "x",
+        "value": {
+          "type": "string",
+          "value": "abcdefghijabcdefghij"
+        }
+      }
+    ]
+  }
+}

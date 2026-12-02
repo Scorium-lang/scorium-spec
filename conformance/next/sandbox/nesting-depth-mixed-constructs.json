@@ -1,0 +1,10 @@
+{
+  "name": "different constructs add up toward the nesting limit",
+  "source": "n {\n    if true then\n        x = [(- (1))]\n    end\n}\n",
+  "options": {
+    "max_nesting_depth": 5
+  },
+  "expect_error": {
+    "code": "scorium::parse::nesting_too_deep"
+  }
+}

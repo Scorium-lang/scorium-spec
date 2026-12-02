@@ -1,0 +1,11 @@
+{
+  "name": "doubly recursive fn calls stay within call depth but hit the step budget",
+  "source": "fn fib(n) {\n    if n < 2 then\n        return n\n    end\n    return fib(n - 1) + fib(n - 2)\n}\nx = fib(30)\n",
+  "options": {
+    "max_eval_steps": 1000,
+    "max_function_call_depth": 64
+  },
+  "expect_error": {
+    "code": "scorium::eval::step_budget_exceeded"
+  }
+}

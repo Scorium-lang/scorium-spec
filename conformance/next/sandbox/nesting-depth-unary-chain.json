@@ -1,0 +1,10 @@
+{
+  "name": "nine unary operators exceed a nesting limit of 8",
+  "source": "x = - - - - - - - - - 1\n",
+  "options": {
+    "max_nesting_depth": 8
+  },
+  "expect_error": {
+    "code": "scorium::parse::nesting_too_deep"
+  }
+}

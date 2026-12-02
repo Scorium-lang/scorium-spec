@@ -1,0 +1,10 @@
+{
+  "name": "nine nested node bodies exceed a nesting limit of 8",
+  "source": "n0 {\n    n1 {\n        n2 {\n            n3 {\n                n4 {\n                    n5 {\n                        n6 {\n                            n7 {\n                                n8 {\n                                }\n                            }\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n",
+  "options": {
+    "max_nesting_depth": 8
+  },
+  "expect_error": {
+    "code": "scorium::parse::nesting_too_deep"
+  }
+}

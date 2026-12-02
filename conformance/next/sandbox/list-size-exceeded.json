@@ -1,0 +1,10 @@
+{
+  "name": "a list past the item limit fails",
+  "source": "x = [1, 2, 3, 4]\n",
+  "options": {
+    "max_list_items": 3
+  },
+  "expect_error": {
+    "code": "scorium::eval::list_size_exceeded"
+  }
+}
