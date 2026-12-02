@@ -1,0 +1,5 @@
+{
+  "name": "a comment after the last item of an if body is kept",
+  "input": "if true then\n    x = 1\n    -- last\nend\n",
+  "output": "if true then\n    x = 1\n    # last\nend\n"
+}

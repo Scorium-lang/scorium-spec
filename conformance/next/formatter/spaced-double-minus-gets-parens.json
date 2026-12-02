@@ -1,0 +1,5 @@
+{
+  "name": "two spaced unary minus signs print with parentheses, never as a comment",
+  "input": "x = - -y\n",
+  "output": "x = -(-y)\n"
+}

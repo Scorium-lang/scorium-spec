@@ -1,0 +1,5 @@
+{
+  "name": "a negated not keeps its parentheses",
+  "input": "x = not (not true)\n",
+  "output": "x = not (not true)\n"
+}

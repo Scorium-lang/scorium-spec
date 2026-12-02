@@ -1,0 +1,5 @@
+{
+  "name": "duration amounts print shortest digits and are never clamped",
+  "input": "a = 10000000000000000000ms\nb = 1.50s\nc = .5s\n",
+  "output": "a = 10000000000000000000ms\nb = 1.5s\nc = 0.5s\n"
+}

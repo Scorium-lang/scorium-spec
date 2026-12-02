@@ -1,0 +1,5 @@
+{
+  "name": "a comment after the last item of a node body is kept",
+  "input": "n {\n    x = 1\n    # closing note\n}\n",
+  "output": "n {\n    x = 1\n    # closing note\n}\n"
+}

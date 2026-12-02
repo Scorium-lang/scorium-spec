@@ -1,0 +1,5 @@
+{
+  "name": "a blank line directly after { is dropped",
+  "input": "n {\n\n    x = 1\n}\n",
+  "output": "n {\n    x = 1\n}\n"
+}

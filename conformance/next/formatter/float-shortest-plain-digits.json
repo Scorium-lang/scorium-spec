@@ -1,0 +1,5 @@
+{
+  "name": "floats print the shortest round-trip digits without exponent notation",
+  "input": "x = 0.0000001\ny = 100000000000000000000000.0\nz = 0.1\nv = 2.50\n",
+  "output": "x = 0.0000001\ny = 100000000000000000000000.0\nz = 0.1\nv = 2.5\n"
+}

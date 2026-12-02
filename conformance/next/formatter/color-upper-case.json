@@ -1,0 +1,5 @@
+{
+  "name": "color literals print in upper case and keep their digit count",
+  "input": "x = #abcdef\ny = #abcdef80\n",
+  "output": "x = #ABCDEF\ny = #ABCDEF80\n"
+}

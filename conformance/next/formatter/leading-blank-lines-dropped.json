@@ -1,0 +1,5 @@
+{
+  "name": "blank lines before the first item are dropped",
+  "input": "\n\nx = 1",
+  "output": "x = 1\n"
+}

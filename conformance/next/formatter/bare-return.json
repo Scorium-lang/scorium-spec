@@ -1,0 +1,5 @@
+{
+  "name": "a return without a value prints alone on its line",
+  "input": "fn f() {\n    return\n}\n",
+  "output": "fn f() {\n    return\n}\n"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "a negated negation keeps its parentheses",
+  "input": "a = -(-1)\n",
+  "output": "a = -(-1)\n"
+}

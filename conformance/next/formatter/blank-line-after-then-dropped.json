@@ -1,0 +1,5 @@
+{
+  "name": "a blank line directly after then is dropped",
+  "input": "if true then\n\n    x = 1\nend\n",
+  "output": "if true then\n    x = 1\nend\n"
+}

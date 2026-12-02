@@ -1,0 +1,5 @@
+{
+  "name": "a float written with a leading dot prints with a zero",
+  "input": "w = .5\n",
+  "output": "w = 0.5\n"
+}
