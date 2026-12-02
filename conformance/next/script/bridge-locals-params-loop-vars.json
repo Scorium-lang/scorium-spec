@@ -1,0 +1,8 @@
+{
+  "name": "locals, fn parameters and loop variables are visible to a script",
+  "source": "fn check(a) {\n    local b = a + 1\n    for k = 1, 1 do\n        script {\n          assert(a == 5 and b == 6 and k == 1)\n        }\n    end\n}\ncheck(5)\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "allocating past the memory limit is a script_error",
+  "source": "script {\n  local s = string.rep(\"x\", 16 * 1024 * 1024)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  },
+  "options": {
+    "max_script_memory_bytes": 1048576
+  }
+}

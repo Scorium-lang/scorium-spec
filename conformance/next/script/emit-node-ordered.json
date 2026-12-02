@@ -1,0 +1,54 @@
+{
+  "name": "scor.node emits headed nodes in call order with their bodies",
+  "source": "script {\n  for i = 1, 3 do\n    scor.node(\"server\", \"node-\" .. i, function()\n      scor.leaf(\"port\", 8000 + i)\n    end)\n  end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": "node-1",
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "8001"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "name": "server",
+        "header": "node-2",
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "8002"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "name": "server",
+        "header": "node-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "8003"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

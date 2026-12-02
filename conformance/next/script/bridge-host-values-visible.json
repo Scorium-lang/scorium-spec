@@ -1,0 +1,20 @@
+{
+  "name": "host values are visible to a script",
+  "source": "script {\n  assert(environment == \"production\" and math.type(cores) == \"integer\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "options": {
+    "host_values": {
+      "environment": {
+        "type": "string",
+        "value": "production"
+      },
+      "cores": {
+        "type": "int",
+        "value": "8"
+      }
+    }
+  }
+}

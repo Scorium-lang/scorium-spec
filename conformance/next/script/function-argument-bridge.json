@@ -1,0 +1,17 @@
+{
+  "name": "arguments cross into Lua by the bridge rules",
+  "source": "script {\n  function kinds(i, f, c, l)\n    return math.type(i) .. \",\" .. math.type(f) .. \",\" .. c .. \",\" .. #l\n  end\n}\nk = kinds(1, 2.0, #FF0000, [1, 2])\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "k",
+        "value": {
+          "type": "string",
+          "value": "integer,float,#FF0000,2"
+        }
+      }
+    ]
+  }
+}

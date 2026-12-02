@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: // and % follow Lua 5.4 integer/float rules",
+  "source": "script {\n  assert(7 // 2 == 3 and math.type(7 // 2) == \"integer\")\n  assert(-7 // 2 == -4)\n  assert(7.0 // 2 == 3.0 and math.type(7.0 // 2) == \"float\")\n  assert(-7 % 3 == 2)\n  assert(7 / 2 == 3.5 and math.type(4 / 2) == \"float\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

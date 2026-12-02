@@ -1,0 +1,5 @@
+{
+  "name": "a script body containing braces in Lua strings and comments is preserved byte-for-byte",
+  "input": "script {\n  local s = \"}\" -- }\n  local t = [[{]]\n}",
+  "output": "script {\n  local s = \"}\" -- }\n  local t = [[{]]\n}\n"
+}

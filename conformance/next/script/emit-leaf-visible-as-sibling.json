@@ -1,0 +1,32 @@
+{
+  "name": "an emitted leaf is a sibling leaf for later native items",
+  "source": "server {\n    script {\n      scor.leaf(\"port\", 80)\n    }\n    next_port = port + 1\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "80"
+            }
+          },
+          {
+            "kind": "leaf",
+            "key": "next_port",
+            "value": {
+              "type": "int",
+              "value": "81"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

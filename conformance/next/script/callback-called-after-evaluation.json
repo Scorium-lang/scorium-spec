@@ -1,0 +1,45 @@
+{
+  "name": "script functions stay callable after evaluation and keep their state",
+  "source": "script {\n  local count = 0\n  function on_tick(step)\n    count = count + step\n    return count\n  end\n}\naction = on_tick\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "action",
+        "value": {
+          "type": "string",
+          "value": "on_tick"
+        }
+      }
+    ]
+  },
+  "calls": [
+    {
+      "name": "on_tick",
+      "args": [
+        {
+          "type": "int",
+          "value": "2"
+        }
+      ],
+      "expect": {
+        "type": "int",
+        "value": "2"
+      }
+    },
+    {
+      "name": "on_tick",
+      "args": [
+        {
+          "type": "int",
+          "value": "3"
+        }
+      ],
+      "expect": {
+        "type": "int",
+        "value": "5"
+      }
+    }
+  ]
+}

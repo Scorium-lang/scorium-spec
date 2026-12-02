@@ -1,0 +1,8 @@
+{
+  "name": "string methods resolve to the restricted string library",
+  "source": "script {\n  assert((\"x\").dump == nil)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

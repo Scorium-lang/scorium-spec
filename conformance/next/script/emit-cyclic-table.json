@@ -1,0 +1,7 @@
+{
+  "name": "a table that contains itself does not convert",
+  "source": "script {\n  local t = {}\n  t[1] = t\n  scor.leaf(\"t\", t)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

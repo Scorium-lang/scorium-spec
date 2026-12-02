@@ -1,0 +1,8 @@
+{
+  "name": "plain globals and library mutations do not leak between blocks",
+  "source": "script {\n  x_global = 1\n  math.abs = nil\n}\nscript {\n  assert(x_global == nil)\n  assert(math.abs(-1) == 1)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

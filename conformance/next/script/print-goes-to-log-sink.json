@@ -1,0 +1,12 @@
+{
+  "name": "print writes one tab-separated message to the host log sink, not stdout",
+  "source": "script {\n  print(\"hello\", 1, 2.5, nil, true)\n  print()\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "expect_log": [
+    "hello\t1\t2.5\tnil\ttrue",
+    ""
+  ]
+}

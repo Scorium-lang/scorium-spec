@@ -1,0 +1,17 @@
+{
+  "name": "calling a name that no script defined is unknown_function",
+  "source": "script {\n  function on_a() end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "calls": [
+    {
+      "name": "on_b",
+      "args": [],
+      "expect_error": {
+        "code": "scorium::eval::unknown_function"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "script executes when lua capability is present",
+  "source": "script {\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

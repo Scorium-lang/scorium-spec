@@ -1,0 +1,8 @@
+{
+  "name": "Int, Float, Bool, String and Nil cross into Lua as the matching Lua types",
+  "source": "@i = 42\n@f = 2.5\n@b = true\n@s = \"hi\"\n@n = nil\nscript {\n  assert(math.type(i) == \"integer\" and i == 42)\n  assert(math.type(f) == \"float\" and f == 2.5)\n  assert(b == true and s == \"hi\" and n == nil)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

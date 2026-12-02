@@ -1,0 +1,7 @@
+{
+  "name": "scor.color rejects text that is not a color literal",
+  "source": "script {\n  scor.color(\"orange\")\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

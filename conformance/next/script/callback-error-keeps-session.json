@@ -1,0 +1,25 @@
+{
+  "name": "a failing callback does not end the session",
+  "source": "script {\n  function fail() error(\"x\") end\n  function ok() return 1 end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "calls": [
+    {
+      "name": "fail",
+      "args": [],
+      "expect_error": {
+        "code": "scorium::eval::script_error"
+      }
+    },
+    {
+      "name": "ok",
+      "args": [],
+      "expect": {
+        "type": "int",
+        "value": "1"
+      }
+    }
+  ]
+}

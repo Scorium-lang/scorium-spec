@@ -1,0 +1,7 @@
+{
+  "name": "a Lua string that is not valid UTF-8 does not convert",
+  "source": "script {\n  scor.leaf(\"s\", \"\\255\")\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

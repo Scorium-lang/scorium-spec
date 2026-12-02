@@ -1,0 +1,7 @@
+{
+  "name": "a Lua syntax error surfaces as script_error at evaluation",
+  "source": "script {\n  local = 1\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

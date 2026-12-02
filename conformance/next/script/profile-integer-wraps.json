@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: integer arithmetic wraps at 64 bits",
+  "source": "script {\n  assert(math.maxinteger == 9223372036854775807)\n  assert(math.maxinteger + 1 == math.mininteger)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

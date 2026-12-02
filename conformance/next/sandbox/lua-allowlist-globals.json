@@ -1,0 +1,8 @@
+{
+  "name": "only the profile allowlist is reachable from a script",
+  "source": "script {\n  assert(load == nil and loadfile == nil and dofile == nil and require == nil)\n  assert(io == nil and os == nil and debug == nil and package == nil)\n  assert(collectgarbage == nil and getmetatable == nil and coroutine == nil and warn == nil)\n  assert(string.dump == nil and string.pack == nil and math.random == nil and math.randomseed == nil)\n  assert(math.pow == nil and math.atan2 == nil)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

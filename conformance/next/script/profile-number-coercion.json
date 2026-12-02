@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: integer/float equality and string-to-number coercion",
+  "source": "script {\n  assert(3 == 3.0)\n  assert(math.type(3) == \"integer\" and math.type(3.0) == \"float\")\n  assert(\"10\" + 1 == 11 and math.type(\"10\" + 1) == \"integer\")\n  assert(math.tointeger(4.0) == 4 and math.tointeger(4.5) == nil)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "assigning to a visible Scorium name inside a script does not change it",
+  "source": "@v = 3\nscript {\n  v = v + 1\n  assert(v == 4)\n}\ny = $v\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "y",
+        "value": {
+          "type": "string",
+          "value": "3"
+        }
+      }
+    ]
+  }
+}

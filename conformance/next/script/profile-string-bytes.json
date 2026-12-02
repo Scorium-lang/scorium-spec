@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: strings are UTF-8 bytes and string functions are ASCII-only",
+  "source": "script {\n  assert(#\"h\\u{E9}llo\" == 6)\n  assert((\"\\u{E9}\"):upper() == \"\\u{E9}\")\n  assert(string.upper(\"abc\") == \"ABC\")\n  assert((\"h\\u{E9}llo\"):sub(2, 3) == \"\\u{E9}\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

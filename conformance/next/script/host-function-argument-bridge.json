@@ -1,0 +1,46 @@
+{
+  "name": "host functions receive script arguments through the bridge",
+  "source": "script {\n  capture(1, 2.5, \"x\", {1, 2}, true)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "options": {
+    "host_functions": [
+      "capture"
+    ]
+  },
+  "expect_captured": [
+    [
+      {
+        "type": "int",
+        "value": "1"
+      },
+      {
+        "type": "float",
+        "value": "2.5"
+      },
+      {
+        "type": "string",
+        "value": "x"
+      },
+      {
+        "type": "list",
+        "value": [
+          {
+            "type": "int",
+            "value": "1"
+          },
+          {
+            "type": "int",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "bool",
+        "value": true
+      }
+    ]
+  ]
+}

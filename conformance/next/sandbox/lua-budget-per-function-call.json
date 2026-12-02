@@ -1,0 +1,10 @@
+{
+  "name": "a script function called from an expression runs under the instruction budget",
+  "source": "script {\n  function spin() while true do end end\n}\nx = spin()\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  },
+  "options": {
+    "max_script_instructions": 100000
+  }
+}

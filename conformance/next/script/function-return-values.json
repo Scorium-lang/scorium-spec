@@ -1,0 +1,24 @@
+{
+  "name": "only the first return value is used and no return value is Nil",
+  "source": "script {\n  function two() return 1, 2 end\n  function none() end\n}\na = two()\nb = none()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "b",
+        "value": {
+          "type": "nil"
+        }
+      }
+    ]
+  }
+}

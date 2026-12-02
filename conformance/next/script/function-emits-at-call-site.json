@@ -1,0 +1,47 @@
+{
+  "name": "a script function called as a statement emits at the call site",
+  "source": "script {\n  function servers(n)\n    for i = 1, n do\n      scor.node(\"server\", nil, function() scor.leaf(\"id\", i) end)\n    end\n  end\n}\nservers(2)\ndone = true\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "id",
+            "value": {
+              "type": "int",
+              "value": "1"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "id",
+            "value": {
+              "type": "int",
+              "value": "2"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "leaf",
+        "key": "done",
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pcall cannot catch instruction-budget exhaustion",
+  "source": "script {\n  while true do\n    pcall(function() while true do end end)\n  end\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  },
+  "options": {
+    "max_script_instructions": 100000
+  }
+}

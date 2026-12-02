@@ -1,0 +1,25 @@
+{
+  "name": "a script function defined after a fn of the same name replaces it for later calls",
+  "source": "fn pick() {\n    return 1\n}\nfirst = pick()\nscript {\n  function pick() return 2 end\n}\nsecond = pick()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "first",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "second",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

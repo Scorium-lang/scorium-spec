@@ -1,0 +1,10 @@
+{
+  "name": "an endless loop is stopped by the instruction budget",
+  "source": "script {\n  while true do end\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  },
+  "options": {
+    "max_script_instructions": 100000
+  }
+}

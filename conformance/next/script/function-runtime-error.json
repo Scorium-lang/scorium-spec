@@ -1,0 +1,7 @@
+{
+  "name": "a Lua error inside a called script function is a script_error",
+  "source": "script {\n  function bad() error(\"nope\") end\n}\nx = bad()\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

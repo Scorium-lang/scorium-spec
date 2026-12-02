@@ -1,0 +1,33 @@
+{
+  "name": "scor.leaf emits a leaf at the script's position",
+  "source": "before = 1\nscript {\n  scor.leaf(\"port\", 8080)\n}\nafter = 2\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "before",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "port",
+        "value": {
+          "type": "int",
+          "value": "8080"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "after",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

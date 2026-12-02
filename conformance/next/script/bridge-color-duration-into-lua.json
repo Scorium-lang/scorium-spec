@@ -1,0 +1,8 @@
+{
+  "name": "Color and Duration cross into Lua as their canonical source text",
+  "source": "@c = #FF8000\n@c2 = #11223344\n@d = 1500ms\n@d2 = 1.5s\nscript {\n  assert(c == \"#FF8000\")\n  assert(c2 == \"#11223344\")\n  assert(d == \"1500ms\" and d2 == \"1.5s\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

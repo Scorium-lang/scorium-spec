@@ -1,0 +1,8 @@
+{
+  "name": "a List crosses into Lua as a fresh 1-based sequence table",
+  "source": "@l = [1, [2, 3], \"x\"]\nscript {\n  assert(type(l) == \"table\" and #l == 3)\n  assert(l[2][2] == 3 and l[3] == \"x\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

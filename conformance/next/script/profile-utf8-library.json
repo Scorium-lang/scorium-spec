@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: the utf8 library is available",
+  "source": "script {\n  assert(utf8.len(\"h\\u{E9}llo\") == 5)\n  assert(utf8.char(233) == \"\\u{E9}\")\n  assert(utf8.codepoint(\"\\u{E9}\") == 233)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

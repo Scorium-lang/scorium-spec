@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: tostring of floats uses %.14g with a .0 suffix for integral values",
+  "source": "script {\n  assert(tostring(10 / 2) == \"5.0\")\n  assert(tostring(3) == \"3\")\n  assert(tostring(0.1) == \"0.1\")\n  assert(tostring(1e15) == \"1e+15\")\n  assert(tostring(2^53) == \"9.007199254741e+15\")\n  assert(tostring(-0.0) == \"-0.0\")\n  assert(tostring(1/0) == \"inf\" and tostring(-1/0) == \"-inf\")\n  assert(1.5 .. \"\" == \"1.5\" and 10 .. \"\" == \"10\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

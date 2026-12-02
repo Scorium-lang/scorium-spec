@@ -1,0 +1,7 @@
+{
+  "name": "a Lua runtime error surfaces as script_error",
+  "source": "script {\n  error(\"boom\")\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

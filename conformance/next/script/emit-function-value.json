@@ -1,0 +1,7 @@
+{
+  "name": "a function value does not convert to a Scorium value",
+  "source": "script {\n  scor.leaf(\"f\", function() end)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

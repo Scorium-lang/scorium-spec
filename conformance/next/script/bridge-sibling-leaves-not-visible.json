@@ -1,0 +1,24 @@
+{
+  "name": "sibling leaves are not visible to a script",
+  "source": "server {\n    port = 80\n    script {\n      assert(port == nil)\n    }\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "server",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "80"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

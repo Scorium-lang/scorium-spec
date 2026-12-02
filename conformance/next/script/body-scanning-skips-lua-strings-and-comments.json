@@ -1,0 +1,8 @@
+{
+  "name": "a script body may contain braces inside Lua strings, long strings and comments",
+  "source": "script {\n  local s = \"}\"\n  local q = '{'\n  -- }\n  local t = [[}]]\n  --[==[ } ]==]\n  assert(s == \"}\" and q == \"{\" and t == \"}\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

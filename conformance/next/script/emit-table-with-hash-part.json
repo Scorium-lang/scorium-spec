@@ -1,0 +1,7 @@
+{
+  "name": "a table with non-sequence keys does not convert to a List",
+  "source": "script {\n  scor.leaf(\"t\", {x = 1})\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

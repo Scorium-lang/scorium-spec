@@ -1,0 +1,7 @@
+{
+  "name": "a table with a hole does not convert to a List",
+  "source": "script {\n  scor.leaf(\"t\", {1, nil, 3})\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

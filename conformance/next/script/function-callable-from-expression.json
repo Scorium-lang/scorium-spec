@@ -1,0 +1,25 @@
+{
+  "name": "a global function a script defines is callable like a fn",
+  "source": "script {\n  function scale(x, factor)\n    return x * factor\n  end\n}\nworkers = scale(4, 2)\nratio = scale(1.5, 2)\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "workers",
+        "value": {
+          "type": "int",
+          "value": "8"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "ratio",
+        "value": {
+          "type": "float",
+          "value": "3.0"
+        }
+      }
+    ]
+  }
+}

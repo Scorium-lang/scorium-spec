@@ -1,0 +1,7 @@
+{
+  "name": "a script function is not callable before its block has run",
+  "source": "early = later_fn()\nscript {\n  function later_fn() return 1 end\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::unknown_function"
+  }
+}

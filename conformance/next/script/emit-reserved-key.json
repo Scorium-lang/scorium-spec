@@ -1,0 +1,7 @@
+{
+  "name": "a reserved word as a node name is a script_error",
+  "source": "script {\n  scor.node(\"end\", nil, nil)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

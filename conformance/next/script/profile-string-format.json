@@ -1,0 +1,8 @@
+{
+  "name": "Lua profile: the portable string.format conversions",
+  "source": "script {\n  assert(string.format(\"%d\", 3.0) == \"3\")\n  assert((\"%5.2f\"):format(3.14159) == \" 3.14\")\n  assert(string.format(\"%x\", 255) == \"ff\")\n  assert(string.format(\"%g\", 0.1) == \"0.1\")\n  assert(string.format(\"%s=%d\", \"n\", 7) == \"n=7\")\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "a later script block sees functions defined by earlier blocks",
+  "source": "script {\n  function double(x) return x * 2 end\n}\nscript {\n  scor.leaf(\"v\", double(21))\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "v",
+        "value": {
+          "type": "int",
+          "value": "42"
+        }
+      }
+    ]
+  }
+}

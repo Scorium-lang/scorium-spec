@@ -1,0 +1,17 @@
+{
+  "name": "scor.leaf inside a callback after evaluation is a script_error",
+  "source": "script {\n  function on_x() scor.leaf(\"a\", 1) end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "calls": [
+    {
+      "name": "on_x",
+      "args": [],
+      "expect_error": {
+        "code": "scorium::eval::script_error"
+      }
+    }
+  ]
+}

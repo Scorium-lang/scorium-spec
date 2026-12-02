@@ -1,0 +1,15 @@
+{
+  "name": "a nil header and a nil body emit an empty headerless node",
+  "source": "script {\n  scor.node(\"empty\", nil, nil)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "node",
+        "name": "empty",
+        "header": null,
+        "children": []
+      }
+    ]
+  }
+}

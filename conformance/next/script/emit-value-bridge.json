@@ -1,0 +1,106 @@
+{
+  "name": "values emitted from Lua convert by the bridge rules",
+  "source": "script {\n  scor.leaf(\"i\", 7 // 2)\n  scor.leaf(\"f\", 4 / 2)\n  scor.leaf(\"s\", \"text\")\n  scor.leaf(\"b\", false)\n  scor.leaf(\"n\", nil)\n  scor.leaf(\"l\", {1, \"x\", {true}})\n  scor.leaf(\"c\", scor.color(\"#ff8000\"))\n  scor.leaf(\"c2\", scor.color(\"#11223344\"))\n  scor.leaf(\"d\", scor.duration(\"1.5s\"))\n  scor.leaf(\"w\", math.maxinteger + 1)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "i",
+        "value": {
+          "type": "int",
+          "value": "3"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "f",
+        "value": {
+          "type": "float",
+          "value": "2.0"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "s",
+        "value": {
+          "type": "string",
+          "value": "text"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "b",
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "n",
+        "value": {
+          "type": "nil"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "l",
+        "value": {
+          "type": "list",
+          "value": [
+            {
+              "type": "int",
+              "value": "1"
+            },
+            {
+              "type": "string",
+              "value": "x"
+            },
+            {
+              "type": "list",
+              "value": [
+                {
+                  "type": "bool",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "c",
+        "value": {
+          "type": "color",
+          "value": "#FF8000FF"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "c2",
+        "value": {
+          "type": "color",
+          "value": "#11223344"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "d",
+        "value": {
+          "type": "duration",
+          "value": "1.5s"
+        }
+      },
+      {
+        "kind": "leaf",
+        "key": "w",
+        "value": {
+          "type": "int",
+          "value": "-9223372036854775808"
+        }
+      }
+    ]
+  }
+}

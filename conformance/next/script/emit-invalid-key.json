@@ -1,0 +1,7 @@
+{
+  "name": "a leaf key that is not a Scorium identifier is a script_error",
+  "source": "script {\n  scor.leaf(\"not a key\", 1)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}
