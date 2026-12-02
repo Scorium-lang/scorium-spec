@@ -32,12 +32,14 @@ that is not `Color`, MUST raise `scorium::eval::type_error`.
   the same or an enclosing scope. It is **not** reassignable once defined
   (see §1, Reassignment).
 - `local name = expr` introduces a lexically scoped binding. A later
-  `name = expr` **leaf-shaped** statement where `name` already names a
-  `local` in scope reassigns that local instead of emitting a leaf -- this
-  is the only mutation mechanism in the language (§1).
-- Function parameters (`fn f(a, b) { ... }`) are bound as locals in a
-  fresh scope pushed for the call; the scope is popped on return
-  (normal or via `return`).
+  `name = expr` **leaf-shaped** statement reassigns that local instead of
+  emitting a leaf when the conditions in §1 (Reassignment) hold: the
+  binding came from `local`, and no node body was entered since it was
+  declared. This is the only mutation mechanism in the language.
+- Function parameters (`fn f(a, b) { ... }`) are bound in a fresh scope
+  pushed for the call; the scope is popped on return (normal or via
+  `return`). Parameters and `for` loop variables resolve like locals but
+  are never reassigned by a leaf-shaped statement.
 - Sibling-leaf access: inside a node body, an earlier leaf's value is
   visible to later expressions in the same body by the leaf's key name,
   at priority 3 in identifier resolution (after locals/params, after

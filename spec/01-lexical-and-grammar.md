@@ -394,10 +394,23 @@ undefined-interpolation error, never a literal `$name`.
 
 ### Reassignment
 
-Scorium has no separate assignment statement. A `key = value` leaf whose
-key names an existing `local` updates that local instead of emitting a
-leaf entry. This is required so a `while` loop can advance its own
-counter:
+Scorium has no separate assignment statement. A `key = value` item
+updates a local instead of emitting a leaf entry exactly when both of these
+hold:
+
+1. the innermost visible binding named `key` was introduced by a `local`
+   statement. Function parameters and `for` loop variables are never
+   reassigned this way, and neither are `@`-variables, sibling leaves or
+   host values;
+2. no node body has been entered between the execution of that `local`
+   statement and this item. A node body is a reassignment boundary: inside
+   it, only locals declared in that same body (directly or inside its
+   `if`/`for`/`while` bodies, or in a function called from it) are
+   reassigned.
+
+Otherwise the item is an ordinary leaf, and its value expression still
+resolves names by the normal order. This is required so a `while` loop can
+advance its own counter:
 
 ```scor
 local i = 0
@@ -405,6 +418,20 @@ while i < 3 do
     i = i + 1
 end
 ```
+
+and so that a node can copy an outer value into a leaf of the same name:
+
+```scor
+fn service(port) {
+    server {
+        port = port      # a leaf: port is a parameter, and server is a node
+    }
+}
+```
+
+Inside a function, `a = a + 1` where `a` is a parameter emits a leaf `a`
+and leaves the parameter unchanged; inside `for i = ...`, `i = i * 10`
+emits a leaf `i` and does not change the loop.
 
 `@`-defined variables are **not** reassignable through this mechanism --
 only `local`s are. An implementation that allowed reassigning an
