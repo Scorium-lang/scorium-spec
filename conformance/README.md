@@ -1,8 +1,11 @@
 # Conformance fixtures
 
-**Status: stable schema for language version `0.2.1`. The corpus contains
-56 fixtures under `v0.2.1/`, grounded in verified implementation behavior
-and the normative decisions recorded by this specification.**
+**Status: stable schema for language version `0.2.1`, extended by a draft
+for the next language version. The `0.2.1` corpus contains 56 fixtures under
+`v0.2.1/`, grounded in verified implementation behavior and the normative
+decisions recorded by this specification. The draft corpus for the next
+version lives under `next/` (see "Next-version corpus" below) until the
+version gets its number.**
 
 ## Intent
 
@@ -21,7 +24,7 @@ that description is unambiguous across languages, nothing more.
 Each fixture is a single self-contained `.json` file at
 `conformance/<version>/<category>/<name>.json`. `<category>` matches a
 spec section: `values/`, `evaluation/`, `diagnostics/`, `formatter/`,
-`sandbox/` (`grammar/` reserved for future pure-parse fixtures that don't
+`sandbox/`, `schema/`, and from the next version `script/` (`grammar/` reserved for future pure-parse fixtures that don't
 need evaluation). There is deliberately no separate `.expect.json` /
 `.diag.json` split -- one file, one fixture, is more boring and there is
 less to keep in sync.
@@ -76,7 +79,8 @@ the limits needed by that fixture:
 
 Recognized keys are `includes_enabled`, `allow_parent_traversal`,
 `max_loop_iterations`, `max_function_call_depth`, `max_script_instructions`,
-and `max_script_memory_bytes`. The include-policy keys are booleans. Limit
+and `max_script_memory_bytes`, plus, from the next version, `host_values`
+and `host_functions` (see "Script fixtures" below). The include-policy keys are booleans. Limit
 values are non-negative JSON integers; all except
 `max_script_memory_bytes` MUST be greater than zero. An omitted key uses the
 implementation's default. This keeps policy and limit fixtures fast and
@@ -134,6 +138,33 @@ into the schema. Conversely, `"excludes": ["lua"]` selects the required
 unsupported-capability behavior, such as the explicit `script_error` a
 non-Lua implementation must raise. An implementation skips a fixture when it
 lacks a required capability or has an excluded capability.
+
+### Script fixtures (next version)
+
+The `script/` category, and the Lua cases in `sandbox/`, use ordinary
+parser/evaluator fixtures with these additions. All of them are optional
+keys; a fixture that does not use them behaves exactly as above.
+
+- `options.host_values`: an object mapping a name to a tagged value. The
+  harness registers each as a host value before evaluating.
+- `options.host_functions`: an array of names from this fixed catalog of
+  fixture-only host functions, which the harness registers before
+  evaluating:
+  - `capture`: records its argument list (as converted by the bridge) and
+    returns Nil.
+- `expect_captured`: an array with one entry per `capture` call, in call
+  order; each entry is the array of tagged argument values. Absent means
+  "not asserted".
+- `expect_log`: the array of messages the evaluation delivered to the log
+  sink (§3), in order, as plain strings. Absent means "not asserted"; an
+  empty array asserts that nothing was printed.
+- `calls`: an array of exported-callback calls the harness makes, in order,
+  on the evaluation's script session after `expect` has been checked. Each
+  element has `name`, `args` (an array of tagged values), and either
+  `expect` (a tagged value) or `expect_error` (`{"code": ...}`).
+
+A harness MUST also check that evaluating a script fixture writes nothing
+to the process's standard output.
 
 ## Tagged value encoding
 
@@ -238,3 +269,46 @@ the `0.2.1` fixtures.
 Capability filters remain string lists rather than named conformance levels.
 Section 7 is informative and cannot change how `requires` or `excludes` are
 decoded.
+
+## Next-version corpus
+
+`next/` holds the draft corpus for the next language version:
+
+- every `0.2.1` fixture whose behavior is unchanged, copied as is, except
+  that `evaluation/script-lua-capability.json` no longer carries
+  `requires: ["lua"]` and `diagnostics/script-without-lua.json` is dropped,
+  because Lua execution is required (§7);
+- new `script/` fixtures for the Lua profile, the value bridge, script
+  functions, the `scor` emit API, callbacks, host functions and the log
+  sink;
+- new `sandbox/lua-*.json` fixtures for the allowlist and terminal limits;
+- a new `formatter/script-body-with-braces.json` fixture for §1's body
+  scanning.
+
+No fixture in `next/` uses `lua` as a capability.
+
+### What was executed
+
+Every Lua expectation that only needs Lua 5.4 itself was run with
+`scorium-rs`'s conformance harness against PUC-Rio Lua 5.4.7 (mlua 0.10.5),
+by placing the fixtures in a scratch corpus. These pass on today's
+`scorium-rs`:
+
+`script/profile-integer-division`, `profile-integer-wraps`,
+`profile-float-tostring`, `profile-number-coercion`,
+`profile-string-bytes`, `profile-string-format`,
+`body-scanning-skips-lua-strings-and-comments`, `error-is-script-error`,
+`syntax-error-is-script-error`, `environment-isolated-per-block`,
+`assignments-not-written-back`, `bridge-scalars-into-lua`,
+`bridge-color-duration-into-lua`, `bridge-list-into-lua`,
+`bridge-locals-params-loop-vars`, `bridge-sibling-leaves-not-visible`,
+`sandbox/lua-instruction-budget`, `sandbox/lua-memory-limit`.
+
+The others need behavior no implementation has yet (the `scor` API, script
+functions, callbacks, the log sink, the fixture host catalog, the `utf8`
+library, the exact allowlist, terminal limits). Their expectations follow
+§3, §6 and §7 and Lua 5.4 semantics, but have not been executed. Several
+intentionally fail on today's `scorium-rs` (for example
+`sandbox/lua-allowlist-globals`, because it still exposes `loadfile` and
+`print`; and `sandbox/lua-budget-not-catchable`, which runs without end
+there).
