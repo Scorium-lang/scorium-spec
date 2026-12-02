@@ -61,6 +61,7 @@ construct is non-conformant regardless of how reasonable the guess is.
 | `scorium::parse::dollar_in_expression` | `$name` used inside an expression rather than inside a bare string |
 | `scorium::parse::reserved_word` | a reserved word (§1) used as a node name |
 | `scorium::parse::unexpected_eof` | input ended mid-construct |
+| `scorium::parse::nesting_too_deep` | constructs nested deeper than the configured nesting depth (§6) |
 
 ### `scorium::eval::*`
 
@@ -80,6 +81,9 @@ construct is non-conformant regardless of how reasonable the guess is.
 | `scorium::eval::script_error` | a script entry failed: Lua syntax or runtime error, a value that does not cross the bridge, a `scor` API misuse, an exhausted instruction budget or memory limit, or a missing Lua runtime (§3, §6) |
 | `scorium::eval::loop_budget_exceeded` | total loop iterations exceeded the configured limit |
 | `scorium::eval::call_depth_exceeded` | `fn` call nesting exceeded the configured limit |
+| `scorium::eval::step_budget_exceeded` | loop iterations plus function calls exceeded the configured evaluation-step limit (§3) |
+| `scorium::eval::string_size_exceeded` | a string value is longer, in UTF-8 bytes, than the configured limit (§3) |
+| `scorium::eval::list_size_exceeded` | a list value has more items than the configured limit (§3) |
 
 ### `scorium::schema::*`
 

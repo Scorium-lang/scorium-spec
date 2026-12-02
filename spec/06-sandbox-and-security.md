@@ -6,23 +6,48 @@ runtime research in `docs/research/lua-runtimes-2026-12.md`.**
 
 ## Resource limits
 
-Every evaluator MUST expose and enforce all four limits as host-configurable
-knobs. Names below are concepts, not required API identifier spellings:
+Every implementation MUST expose and enforce all of these limits as
+host-configurable knobs. Names below are concepts, not required API
+identifier spellings:
 
 | limit | `scorium-rs` default | enforcement |
 |---|---|---|
 | loop budget (total `for`/`while` iterations per evaluation) | 1,000,000 | `scorium::eval::loop_budget_exceeded` |
 | function call depth (`fn` nesting) | 256 | `scorium::eval::call_depth_exceeded` |
+| evaluation steps (loop iterations plus function calls per evaluation, §3) | 10,000,000 | `scorium::eval::step_budget_exceeded` |
+| string size (UTF-8 bytes of one string value, §3) | 16 MiB | `scorium::eval::string_size_exceeded` |
+| list size (items in one list value, §3) | 1,000,000 | `scorium::eval::list_size_exceeded` |
+| nesting depth (syntax nesting while parsing, below) | 256 | `scorium::parse::nesting_too_deep` |
 | script instruction budget (work per script entry, §3) | 50,000,000 | the script entry aborts; surfaces as `scorium::eval::script_error` |
 | script memory limit (bytes the script session may hold; `0` disables it) | 64 MiB | the script entry aborts; surfaces as `scorium::eval::script_error` |
 
-These are `scorium-rs`'s current default values, listed here as
+The step, string, list and nesting limits are new in this version and no
+implementation ships them yet; their defaults are the recommended values.
+The others are `scorium-rs`'s current default values, listed here as
 reasonable starting points, not as fixed normative numbers -- see §3 for
 the full statement of what's normative (the limit's existence,
 configurability, and error path) versus what's an implementation choice
 (the default value). A future named **compatibility profile** could pin
 these defaults for cross-implementation comparison, but no such profile
 is defined in this version.
+
+### Nesting depth
+
+The parser counts how deeply constructs are nested and MUST raise
+`scorium::parse::nesting_too_deep` instead of exhausting the host stack.
+Each of these opens one level while its contents are parsed:
+
+- a node body, a function body, and each `if`, `elseif`, `else`, `for` or
+  `while` body;
+- a list literal, a call's argument list, and a parenthesized expression;
+- the operand of a unary operator, so `- - - x` is three levels;
+- the operands of a binary operator, so `1 + 2 + 3` is two levels.
+
+The top level of a document is depth `0`, and an included file starts again
+at `0`. With a limit of `N`, a construct that would open level `N + 1` raises
+the error: with `N = 8`, eight nested parentheses parse and nine do not.
+The body of a `script {}` block is not counted; Lua's own nesting limits
+apply to it and surface as `scorium::eval::script_error`.
 
 ## Lua sandbox
 

@@ -90,7 +90,7 @@ source position before evaluation continues with the following item.
 
 ## Resource limits (sandbox knobs, evaluation-visible)
 
-Every evaluator MUST expose all four limits below as host-settable knobs and
+Every evaluator MUST expose all the limits below as host-settable knobs and
 enforce them:
 
 - **Loop iterations** -- total `for`/`while` iterations allowed across one
@@ -99,6 +99,26 @@ enforce them:
 - **Evaluation/call depth** -- maximum nesting depth for `fn` calls.
   `scorium-rs` default: `256`. Exceeding it MUST raise
   `scorium::eval::call_depth_exceeded`, naming the limit.
+- **Evaluation steps** -- total work allowed across one evaluation,
+  including everything reached through `include`. One step is counted
+  when a `for` or `while` body is about to run an iteration, and one when a
+  call of a Scorium `fn`, a script function or a host function starts from
+  a Scorium expression or call statement. Color method calls are not
+  steps, and work inside a script entry is bounded by the script limits
+  instead. A limit of `N` allows exactly `N` steps; the step that would
+  be number `N + 1` MUST raise `scorium::eval::step_budget_exceeded`,
+  naming the limit. Default: `10_000_000`. The step budget is what stops
+  programs that stay within both the loop budget and the call depth but
+  still do exponential work, such as a doubly recursive `fn`.
+- **String size** -- the largest string value, in UTF-8 bytes. Every
+  `Str` produced during evaluation counts: string literals, bare strings
+  after interpolation, identifier fallback strings, host function results,
+  and values converted from Lua. A string longer than the limit MUST raise
+  `scorium::eval::string_size_exceeded`. Default: `16_777_216` (16 MiB).
+- **List size** -- the most items one list value may hold (items of nested
+  lists count toward their own list, not the outer one). A list with more
+  items, from a literal, a host function or a value converted from Lua,
+  MUST raise `scorium::eval::list_size_exceeded`. Default: `1_000_000`.
 - **Script instruction count** -- work allowed per script entry (one block
   run, one script function call, or one callback call; see "Scripts"
   below). `scorium-rs` default: `50_000_000`. Exceeding it MUST raise
@@ -114,6 +134,15 @@ diagnostics are normative. The specific default numbers are informative; an
 implementation MAY ship different defaults. Conformance fixtures that depend
 on a limit set it explicitly through the fixture `options` object and never
 assume an implementation default.
+
+The parser has one limit of its own, the **nesting depth**, described in
+§6. Together with the function-depth limit it guarantees that no program
+can exhaust the host's stack: an implementation MUST NOT crash, abort or
+raise a host stack-overflow error for any program and any configured
+limits. If an implementation cannot evaluate the configured function depth
+on its host stack, it MUST either reject that configuration when the host
+sets it or raise `scorium::eval::call_depth_exceeded` before the stack runs
+out.
 
 A native implementation embedding a runtime without these checks (e.g.
 relying on the host language's own stack limit for recursion instead of

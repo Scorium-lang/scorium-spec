@@ -80,7 +80,9 @@ the limits needed by that fixture:
 Recognized keys are `includes_enabled`, `allow_parent_traversal`,
 `max_loop_iterations`, `max_function_call_depth`, `max_script_instructions`,
 and `max_script_memory_bytes`, plus, from the next version, `host_values`
-and `host_functions` (see "Script fixtures" below). The include-policy keys are booleans. Limit
+and `host_functions` (see "Script fixtures" below) and the limits
+`max_eval_steps`, `max_string_bytes`, `max_list_items` and
+`max_nesting_depth` (§3, §6). The include-policy keys are booleans. Limit
 values are non-negative JSON integers; all except
 `max_script_memory_bytes` MUST be greater than zero. An omitted key uses the
 implementation's default. This keeps policy and limit fixtures fast and
