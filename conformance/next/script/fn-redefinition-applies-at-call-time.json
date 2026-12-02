@@ -1,0 +1,17 @@
+{
+  "name": "a Lua call reaches whichever user function holds the name when it is called",
+  "source": "fn pick() {\n    return 1\n}\nscript {\n  function via() return pick() end\n}\nscript {\n  function pick() return 2 end\n}\nv = via()\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "v",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

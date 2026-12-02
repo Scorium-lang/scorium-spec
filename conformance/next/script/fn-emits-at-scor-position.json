@@ -1,0 +1,62 @@
+{
+  "name": "entries a fn emits land at the current scor emit position",
+  "source": "fn svc(p) {\n    service {\n        port = p\n    }\n}\nscript {\n  scor.leaf(\"a\", 1)\n  svc(80)\n  scor.node(\"group\", nil, function()\n    svc(81)\n  end)\n  scor.leaf(\"b\", 2)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "a",
+        "value": {
+          "type": "int",
+          "value": "1"
+        }
+      },
+      {
+        "kind": "node",
+        "name": "service",
+        "header": null,
+        "children": [
+          {
+            "kind": "leaf",
+            "key": "port",
+            "value": {
+              "type": "int",
+              "value": "80"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "name": "group",
+        "header": null,
+        "children": [
+          {
+            "kind": "node",
+            "name": "service",
+            "header": null,
+            "children": [
+              {
+                "kind": "leaf",
+                "key": "port",
+                "value": {
+                  "type": "int",
+                  "value": "81"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "leaf",
+        "key": "b",
+        "value": {
+          "type": "int",
+          "value": "2"
+        }
+      }
+    ]
+  }
+}

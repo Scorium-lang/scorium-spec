@@ -1,0 +1,23 @@
+{
+  "name": "a callback may call a fn that emits nothing",
+  "source": "fn double(x) {\n    return x * 2\n}\nscript {\n  function on_y(v) return double(v) end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "calls": [
+    {
+      "name": "on_y",
+      "args": [
+        {
+          "type": "int",
+          "value": "21"
+        }
+      ],
+      "expect": {
+        "type": "int",
+        "value": "42"
+      }
+    }
+  ]
+}

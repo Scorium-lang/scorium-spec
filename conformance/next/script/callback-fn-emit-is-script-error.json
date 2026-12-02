@@ -1,0 +1,17 @@
+{
+  "name": "a fn that emits an entry while running under a callback is a script_error",
+  "source": "fn mark() {\n    flag = true\n}\nscript {\n  function on_x() mark() end\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  },
+  "calls": [
+    {
+      "name": "on_x",
+      "args": [],
+      "expect_error": {
+        "code": "scorium::eval::script_error"
+      }
+    }
+  ]
+}

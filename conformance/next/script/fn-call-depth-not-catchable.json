@@ -1,0 +1,10 @@
+{
+  "name": "pcall cannot catch call_depth_exceeded raised inside a fn",
+  "source": "fn deep(n) {\n    return deep(n + 1)\n}\nscript {\n  local ok = pcall(deep, 0)\n  scor.leaf(\"caught\", ok)\n}\n",
+  "options": {
+    "max_function_call_depth": 16
+  },
+  "expect_error": {
+    "code": "scorium::eval::call_depth_exceeded"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "fn arguments convert Lua to Scorium and the result converts Scorium to Lua",
+  "source": "fn same(x) {\n    return x\n}\nfn red() {\n    return #FF0000\n}\nfn pair() {\n    return [1, 2.5]\n}\nscript {\n  assert(math.type(same(2)) == \"integer\" and math.type(same(2.0)) == \"float\")\n  assert(same(\"t\") == \"t\" and same(nil) == nil and same(true) == true)\n  assert(red() == \"#FF0000\")\n  local p = pair()\n  assert(#p == 2 and math.type(p[1]) == \"integer\" and p[2] == 2.5)\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

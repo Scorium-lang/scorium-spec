@@ -1,0 +1,8 @@
+{
+  "name": "a fn defined after a block starts is not a global in that block",
+  "source": "script {\n  assert(later == nil)\n}\nfn later() {\n    return 1\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": []
+  }
+}

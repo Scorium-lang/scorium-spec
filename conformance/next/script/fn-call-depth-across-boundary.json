@@ -1,0 +1,10 @@
+{
+  "name": "call depth counts Lua to fn to script function recursion in one counter",
+  "source": "fn down(n) {\n    return down_lua(n + 1)\n}\nscript {\n  function down_lua(n) return down(n) end\n}\nx = down(0)\n",
+  "options": {
+    "max_function_call_depth": 16
+  },
+  "expect_error": {
+    "code": "scorium::eval::call_depth_exceeded"
+  }
+}

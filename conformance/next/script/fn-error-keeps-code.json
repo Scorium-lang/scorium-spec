@@ -1,0 +1,7 @@
+{
+  "name": "a Scorium error inside a fn called from Lua keeps its code and cannot be caught",
+  "source": "fn bad() {\n    return 1 / 0\n}\nscript {\n  pcall(bad)\n  scor.leaf(\"after\", true)\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::division_by_zero"
+  }
+}

@@ -279,7 +279,7 @@ decoded.
   `requires: ["lua"]` and `diagnostics/script-without-lua.json` is dropped,
   because Lua execution is required (§7);
 - new `script/` fixtures for the Lua profile, the value bridge, script
-  functions, the `scor` emit API, callbacks, host functions and the log
+  functions, Scorium `fn` calls from Lua, the `scor` emit API, callbacks, host functions and the log
   sink;
 - new `sandbox/lua-*.json` fixtures for the allowlist and terminal limits;
 - a new `formatter/script-body-with-braces.json` fixture for §1's body

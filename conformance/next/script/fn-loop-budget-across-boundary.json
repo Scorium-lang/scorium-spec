@@ -1,0 +1,10 @@
+{
+  "name": "Scorium loops inside a fn called from Lua count toward the loop budget",
+  "source": "fn spin() {\n    while true do\n    end\n}\nscript {\n  spin()\n}\n",
+  "options": {
+    "max_loop_iterations": 1000
+  },
+  "expect_error": {
+    "code": "scorium::eval::loop_budget_exceeded"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "a Lua to fn to script function chain is bounded by the instruction budget",
+  "source": "script {\n  function tick() local s = 0 for i = 1, 100 do s = s + i end return s end\n}\nfn mid() {\n    return tick()\n}\nscript {\n  while true do mid() end\n}\n",
+  "options": {
+    "max_script_instructions": 100000
+  },
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

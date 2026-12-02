@@ -1,0 +1,7 @@
+{
+  "name": "a Lua argument that does not convert is a script_error",
+  "source": "fn same(x) {\n    return x\n}\nscript {\n  same({x = 1})\n}\n",
+  "expect_error": {
+    "code": "scorium::eval::script_error"
+  }
+}

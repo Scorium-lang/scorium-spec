@@ -1,0 +1,17 @@
+{
+  "name": "a Scorium fn is a global function in later script blocks",
+  "source": "fn add(a, b) {\n    return a + b\n}\nscript {\n  scor.leaf(\"v\", add(2, 3))\n}\n",
+  "expect": {
+    "type": "entries",
+    "value": [
+      {
+        "kind": "leaf",
+        "key": "v",
+        "value": {
+          "type": "int",
+          "value": "5"
+        }
+      }
+    ]
+  }
+}
