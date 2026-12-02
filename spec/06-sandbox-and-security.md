@@ -145,6 +145,15 @@ reference) and from `script {}` bodies -- "one registry, multiple surfaces."
 A host function registered once MUST be callable from both surfaces without
 separate registration.
 
+A host function returns a Scorium value. When it returns no value at all
+(the host language's `null`, `None`, `nil`, `undefined` or equivalent)
+instead of the Nil value, the call MUST raise `scorium::eval::type_error`
+when it was made from a Scorium expression or call statement; inside a
+script it is a Lua error, so the entry fails with
+`scorium::eval::script_error` unless the script catches it. A host that
+means Nil returns the Nil value explicitly. An implementation MUST NOT pass
+the host language's null on as a value.
+
 ## `include` path policy
 
 Default policy (`IncludePolicy` in `scorium-rs`):

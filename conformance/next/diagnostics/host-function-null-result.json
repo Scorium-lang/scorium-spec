@@ -1,0 +1,12 @@
+{
+  "name": "a host function that returns the host's null is a type error, not nil",
+  "source": "x = returns_null()\n",
+  "options": {
+    "host_functions": [
+      "returns_null"
+    ]
+  },
+  "expect_error": {
+    "code": "scorium::eval::type_error"
+  }
+}

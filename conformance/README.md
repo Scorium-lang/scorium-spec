@@ -157,6 +157,9 @@ keys; a fixture that does not use them behaves exactly as above.
   evaluating:
   - `capture`: records its argument list (as converted by the bridge) and
     returns Nil.
+  - `returns_null`: takes no arguments and returns the host language's
+    null or absent value (`null`, `None`, `nil`, `undefined`) instead of a
+    Scorium value, to test §6's rule for host functions without a result.
 - `expect_captured`: an array with one entry per `capture` call, in call
   order; each entry is the array of tagged argument values. Absent means
   "not asserted".
