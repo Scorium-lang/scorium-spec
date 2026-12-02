@@ -18,6 +18,12 @@ All command-line implementations provide `check`, `parse`, `fmt`, and `eval`.
 to standard output. Human diagnostics never share standard output in JSON
 mode.
 
+This holds on failure too. When parsing or evaluation fails, `parse --json`
+and `eval --json` write the same object `check --json` writes for that
+failure (`ok: false`, `language_version`, `source` and `diagnostics`), and
+exit with `1`. A successful `parse --json` or `eval --json` writes the
+syntax tree or the tagged `entries` value, which has no `ok` field.
+
 ## `check --json`
 
 The result object contains:
