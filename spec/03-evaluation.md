@@ -113,10 +113,14 @@ the limit is itself part of the observable, testable contract.
 
 ### Function-depth budget boundary
 
-The function-depth limit counts active Scorium `fn` calls and active calls of
-script functions from Scorium expressions or call statements within one
-evaluation. Lua VM frames inside a script entry do not consume this counter;
-they are bounded by the script instruction and memory limits. If a host callback starts a new Scorium
+The function-depth limit counts every active call that crosses into a user
+function: Scorium `fn` calls, calls of script functions from Scorium
+expressions or call statements, and calls of Scorium `fn` from Lua (§3,
+Calling Scorium functions from Lua). One counter covers the whole chain in
+both directions, so Lua -> `fn` -> script function -> `fn` -> ... is bounded
+by this limit. Lua VM frames inside a script entry that do not cross the
+boundary do not consume this counter; they are bounded by the script
+instruction and memory limits. If a host callback starts a new Scorium
 evaluation, that evaluation owns a new function-depth counter. Hosts that
 permit arbitrary mutual re-entry are responsible for applying an additional
 outer re-entry limit appropriate to their capability model.
@@ -175,7 +179,9 @@ order, later steps replacing earlier names:
    parameters and loop variables in scope at the block, innermost last,
    each converted by the bridge (below);
 4. host functions, wrapped so that arguments and results cross the bridge;
-5. script functions exported by earlier blocks (below).
+5. every user function defined when the block starts: script functions
+   exported by earlier blocks, and Scorium `fn` definitions, each under its
+   own name (below).
 
 Sibling leaves are **not** visible to a script. A block's assignments to
 global names stay in its own environment: they never change a Scorium
@@ -268,7 +274,49 @@ Lua does not check arity: missing arguments are nil and extra ones are
 ignored. A Lua error inside the call is `scorium::eval::script_error`.
 
 Later blocks see earlier script functions as globals (block environment,
-step 5). Scorium `fn` definitions are not visible to Lua in this version.
+step 5).
+
+### Calling Scorium functions from Lua
+
+Every Scorium `fn` defined when a block starts is a global in that block's
+environment under its own name, as a Lua function (step 5). Because user
+functions share one namespace, a name refers to whichever user function,
+`fn` or script function, holds it, and user functions replace host
+functions of the same name in the environment too. A Lua call through that
+global calls the user function that has the name **at the time of the
+call**, so a later redefinition applies to blocks and callbacks that
+started earlier. A `fn` defined after a block starts is not a global in
+that block. A block that assigns its own function to the name makes a
+script function that replaces the `fn` (§3, Script functions).
+
+Calling a `fn` from Lua:
+
+- converts each Lua argument to Scorium with the bridge; a value that does
+  not convert raises a Lua error (`script_error` unless caught);
+- binds the parameters as for any `fn` call: missing arguments are Nil and
+  extra arguments are ignored, as in a Scorium call;
+- runs the body as a normal `fn` call, counting one level of function call
+  depth;
+- converts the result to Lua with the bridge (Nil becomes nil, a Color or
+  Duration becomes its string).
+
+Entries the `fn` body emits go to the current emit target (see "The `scor`
+emit API"), exactly as if `scor.leaf` or `scor.node` had been called at that
+point in the script.
+
+A Scorium diagnostic raised while the `fn` runs (for example `type_error`,
+`division_by_zero`, `loop_budget_exceeded` or `call_depth_exceeded`) is
+**terminal**: it ends the evaluation with its own code, `pcall` and
+`xpcall` MUST NOT return to the script, and no further Lua code runs in the
+entry, as with limit exhaustion (§6). This keeps Scorium errors and
+Scorium budgets from being swallowed by script code.
+
+A script function called from inside such a `fn` (Lua -> `fn` -> script
+function) starts a nested script entry. A nested entry does not get a fresh
+instruction budget: it draws on the remaining budget of the outermost
+active entry, so a chain that crosses the boundary any number of times is
+bounded by one instruction budget, one loop budget and one call-depth
+counter.
 
 ### The `scor` emit API
 
@@ -296,10 +344,11 @@ implementation-defined; `tostring` on them gives the same text the bridge
 gives a Color or Duration. Any other use of them is unspecified.
 
 Entries go to the **current emit target**: the body that contains the item
-being evaluated when the script entry began, or the children of the
-innermost `scor.node` body that is running. This applies the same way when a
-script function emits: called at statement level or inside an expression, it
-emits at that point, exactly like a `fn` whose body contains leaves.
+being evaluated when the outermost script entry began, or the children of
+the innermost `scor.node` body that is running. This applies the same way
+when a script function emits: called at statement level or inside an
+expression, it emits at that point, exactly like a `fn` whose body contains
+leaves; and a `fn` called from Lua emits there too.
 
 These calls raise a Lua error (and so `scorium::eval::script_error` unless
 the script catches it) when a key or name is not a valid identifier, when a
@@ -344,7 +393,11 @@ function MUST raise `scorium::eval::unknown_function`. A Lua error inside a
 callback raises `scorium::eval::script_error` to the host and leaves the
 session usable for later calls. `scor.leaf` and `scor.node` raise an error
 inside a callback, because no evaluation is running to receive entries.
-`print` keeps writing to the session's log sink.
+A callback may call Scorium `fn` definitions; each callback call gets its own
+loop budget and call-depth counter. A `fn` that would emit an entry (a leaf,
+a node, or a host call statement entry) while running under a callback
+raises `scorium::eval::script_error` at that item instead, and the error is
+terminal for the call. `print` keeps writing to the session's log sink.
 
 Config entries refer to callbacks by name. A bare identifier that names a
 script function is not a value binding, so identifier resolution falls back
