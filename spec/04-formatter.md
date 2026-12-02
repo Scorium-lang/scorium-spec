@@ -66,13 +66,17 @@ MUST follow this entire section and the formatter fixtures.
   literals / parenthesized / lists      (highest)
   ```
 
-  All binary operators are left-associative. When printing a binary
-  expression's right operand, the formatter requires strictly higher
-  precedence than the operator's own to decide whether to parenthesize --
-  this is what correctly re-parenthesizes an explicitly-grouped
-  right-associated expression like `a - (b - c)` (which is *not*
-  equivalent to `a - b - c`) while never adding redundant parens to a
-  left-associated chain like `a - b - c`.
+  `or`, `and`, `+ -` and `* / %` are left-associative; comparison
+  operators are non-associative (§1). When printing a binary expression's
+  right operand, the formatter requires strictly higher precedence than
+  the operator's own to decide whether to parenthesize -- this is what
+  correctly re-parenthesizes an explicitly-grouped right-associated
+  expression like `a - (b - c)` (which is *not* equivalent to `a - b - c`)
+  while never adding redundant parens to a left-associated chain like
+  `a - b - c`. For a comparison, the left operand also requires strictly
+  higher precedence, so a comparison operand of a comparison keeps its
+  parentheses on either side: `(1 == 1) == true` and `1 == (1 == true)`
+  print unchanged.
 
 - **Float literals always print with an explicit decimal point**
   (`1.0`, never `1`, for a whole-number float) -- printing `1` for a float

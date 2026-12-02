@@ -27,6 +27,13 @@ newline-sensitive at the statement level: a leaf, node, variable
 definition, or statement begins on a new line (or after `{`, `then`, `do`,
 `else`, `elseif`).
 
+An item ends at the end of its line. After a complete item, the only tokens
+allowed on the same line are a comment, the `}` that closes the enclosing
+node or function body, or the `end`, `else` or `elseif` that continues or
+closes the enclosing control-flow body. Any other token MUST raise
+`scorium::parse::unexpected_token`, so `a = 1 b = 2` and `f() f()` are
+errors while `n { x = 1 }` and `if ok then x = 1 end` are valid.
+
 ### Comments
 
 ```
@@ -328,6 +335,20 @@ primary    ::= int | float | bool | 'nil' | color | duration
              | quoted_str | bare_str | list | '(' expr ')' | ident
 list       ::= '[' [ expr { ',' expr } ] ']'
 ```
+
+Comparison operators are **non-associative**: `cmp_expr` allows at most one
+`rel_op`, so `1 < 2 < 3` and `a == b == c` MUST raise
+`scorium::parse::unexpected_token`. Write `(1 < 2) == true` when a
+comparison result is itself compared. `and`, `or`, `add_op` and `mul_op`
+are left-associative.
+
+Any `primary`, including a list or a parenthesized expression, can be an
+operand and can start a postfix chain of calls and member calls:
+`c.darken(0.5).lighten(0.5)`, `(c).darken(1)` and `[1] ~= nil` are valid
+expressions, also as a whole leaf value. Lexically, `c.darken` is one word
+that the parser splits at its first `.` (§3, Member access); a member
+suffix after `)` is a word that starts with `.` and follows the `)` with no
+whitespace between them.
 
 ### Strings
 
