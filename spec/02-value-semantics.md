@@ -85,7 +85,10 @@ MUST NOT be reimplemented as C-style falsy-zero.
 
 ## Comparison (`< > <= >= == ~=`)
 
-- `Int`/`Int`, `Float`/`Float`, `Str`/`Str` compare natively.
+- `Int`/`Int`, `Float`/`Float`, `Str`/`Str` compare natively. `Str`
+  ordering is lexicographic by Unicode code point, which gives the same
+  result as comparing UTF-8 bytes. It MUST NOT compare UTF-16 code units
+  (which order `"😀"` before `"ﬀ"`) or use locale collation.
 - `Int`/`Float` (either order) MUST compare using **exact** semantics, not
   by casting the integer to a float first: casting can lose precision for
   integers beyond `2^53`, causing values that are actually different to

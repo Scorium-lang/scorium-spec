@@ -57,6 +57,13 @@ that is not `Color`, MUST raise `scorium::eval::type_error`.
   has no fractional part, `Float` otherwise -- i.e. its type can vary
   per-iteration if `start`/`stop`/`step` are floats that happen to land on
   whole numbers.
+  When `start`, `stop` and `step` are all `Int`, the loop runs in exact
+  `Int` arithmetic, never through a float: the variable takes `start`,
+  `start + step`, ... while it is `<= stop` (positive step) or `>= stop`
+  (negative step), so `for i = 9007199254740993, 9007199254740993` runs
+  exactly once. If computing the next value would overflow the `Int`
+  range, the loop ends after the current iteration; this is not an
+  `arithmetic_overflow`.
 - `while cond do ... end`: re-evaluates `cond` each iteration; ends when it
   is falsy.
 - `and`/`or` are short-circuiting and return one of their two operand
@@ -64,7 +71,8 @@ that is not `Color`, MUST raise `scorium::eval::type_error`.
   `a` is truthy, else evaluates and yields `b`; `a and b` yields `a` if `a`
   is falsy, else evaluates and yields `b`.
 - `return [expr]` exits the innermost executing Scorium function with that
-  value (`Nil` if omitted), including from nested control flow or a node body.
+  value (`Nil` if omitted, see §1 for when a value is omitted), including
+  from nested control flow or a node body.
   Evaluating `return` while no Scorium function call is active MUST raise
   `scorium::eval::return_outside_function`.
 

@@ -254,6 +254,11 @@ while_stmt ::= 'while' expr 'do' newline { item } 'end'
 return_stmt::= 'return' [ expr ]
 ```
 
+`return` takes its value only from the same line. When the token after
+`return` is a newline, a comment, `}`, `end`, `else`, `elseif` or the end of
+input, the statement has no value and returns Nil; it never reads a value
+from the next line.
+
 The numeric `for` is inclusive on both ends (`for i = 1, 3` runs for `i` in
 `1, 2, 3`). The optional third expression is the step; the default step is
 `1`; a step of `0` MUST be a type error.
@@ -367,7 +372,10 @@ bare_str   ::= { bare_text | interp }           # interpolation allowed
 escape     ::= '\' ('"' | '\' | 'n' | 't' | 'r')
 ```
 
-`$name` interpolation is allowed **only** inside a bare string. Inside a
+`$name` interpolation is allowed **only** inside a bare string. The name
+after `$` is the longest run that matches `ident`, so it may contain `-`:
+`$a-b` interpolates the variable `a-b`, while `$mod+Return` interpolates
+`mod` followed by the literal text `+Return`. Inside a
 quoted string, `$name` is literal text. Escapes beyond `\" \\ \n \t \r`
 (e.g. `\u{...}`) are out of scope for this version.
 
