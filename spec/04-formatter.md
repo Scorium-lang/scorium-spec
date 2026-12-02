@@ -22,7 +22,10 @@ MUST follow this entire section and the formatter fixtures.
   between items, and only where the source had at least one blank line at
   that position. This makes formatting idempotent by construction:
   reformatting already-canonical output must reproduce exactly the blank
-  lines that are already there, never collapse or multiply them.
+  lines that are already there, never collapse or multiply them. No blank
+  line is emitted before the first item of the document or of a block
+  (directly after `{`, `then`, `do` or `else`), so the output never begins
+  with a blank line and `"\n\nx = 1"` formats to `"x = 1\n"`.
 - **Trailing whitespace**: the output never ends with more than one
   trailing newline (multiple trailing blank lines collapse to none), and
   always ends with exactly one newline if the output is non-empty.
@@ -35,6 +38,11 @@ MUST follow this entire section and the formatter fixtures.
 - Line comments render as `# <text>` (space after `#`, source text
   trimmed) -- regardless of whether the source used `#` or `--`, canonical
   form is always `#`. `--` line comments MUST normalize to `#` on format.
+- A comment on its own line after the last item of a block, before the
+  `}`, `end`, `else` or `elseif` that closes or continues it, is kept. It
+  prints at the block's inner indent, directly before that closing line,
+  following the same blank-line rule as items. A comment after the last
+  item of the document is kept the same way.
 - Block comments render as `--[[<text>]]` verbatim (not reindented or
   rewrapped internally).
 - Comment preservation granularity is item/statement-level only: a leading
@@ -78,12 +86,24 @@ MUST follow this entire section and the formatter fixtures.
   parentheses on either side: `(1 == 1) == true` and `1 == (1 == true)`
   print unchanged.
 
+- **Unary operands**: the operand of a unary operator is parenthesized
+  when it is itself a unary or binary expression, so two unary operators
+  never print next to each other: `-(-1)` and `not (not true)` print
+  unchanged, and `- -y` prints as `-(-y)` (`--y` would start a comment).
 - **Float literals always print with an explicit decimal point**
   (`1.0`, never `1`, for a whole-number float) -- printing `1` for a float
   value would silently re-lex as `Int` on the next parse, changing the
   value's type. This rule does not apply to duration amounts: `600` and
   `600.0` both re-lex as the same duration literal, so the formatter emits
   the shorter integer-looking form for a whole-number duration amount.
+- **Number digits**: a float, and a duration amount, prints as the shortest
+  decimal digit string that reads back as the same double, in plain
+  positional notation, never exponent notation: `0.0000001`,
+  `100000000000000000000000.0`, `2.5` for `2.50`, `0.5` for `.5`. A
+  duration amount is never clamped to the `Int` range or rounded:
+  `10000000000000000000ms` prints unchanged and `.5s` prints as `0.5s`.
+- **Color literals** print as `#` followed by upper-case hex digits,
+  keeping the source's 6 or 8 digits: `#abcdef` prints as `#ABCDEF`.
 - String literals: quoted strings re-escape `" \ \n \t \r`; bare strings
   print their literal parts verbatim and re-emit `$name` for each
   interpolation part.
